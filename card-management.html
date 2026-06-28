@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Card Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        .dash-nav {
+            background: #36454f;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .dash-nav .logo h1 { font-size: 1.3rem; color: #fff; }
+        .dash-nav .logo h1 span { color: #ff8303; }
+        .dash-nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .dash-nav .nav-right .user-info {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+        }
+        .dash-nav .nav-right .user-info strong { color: #fff; }
+        .btn-back {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn-back:hover { background: #ff8303; transform: translateY(-2px); color: #fff; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+        .card-management-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 1.5rem;
+        }
+        .card-management-card h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #36454f;
+            margin-bottom: 1.5rem;
+        }
+        .card-management-card h2 i { color: #ff8303; margin-right: 0.5rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #ff8303;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255,131,3,0.1);
+        }
+        .btn-primary {
+            padding: 0.8rem 2rem;
+            background: #ff8303;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #e07000; transform: translateY(-2px); }
+        .btn-success {
+            padding: 0.8rem 2rem;
+            background: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-success:hover { background: #218838; transform: translateY(-2px); }
+        .btn-danger {
+            padding: 0.8rem 2rem;
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-danger:hover { background: #c82333; transform: translateY(-2px); }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .card-item {
+            background: linear-gradient(135deg, #36454f, #2d3a42);
+            border-radius: 16px;
+            padding: 1.5rem;
+            color: #fff;
+            position: relative;
+            min-height: 200px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        .card-item .card-type {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+        .card-item .card-number {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin: 0.8rem 0;
+            font-family: monospace;
+        }
+        .card-item .card-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+        .card-item .card-status {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+        .card-item .card-status.active { background: #28a745; color: #fff; }
+        .card-item .card-status.frozen { background: #ffc107; color: #fff; }
+        .card-item .card-status.blocked { background: #dc3545; color: #fff; }
+        .card-item .card-actions {
+            margin-top: 1rem;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .card-item .card-actions button {
+            padding: 0.3rem 0.8rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .card-item .card-actions .btn-freeze { background: #ffc107; color: #fff; }
+        .card-item .card-actions .btn-freeze:hover { background: #e0a800; }
+        .card-item .card-actions .btn-block { background: #dc3545; color: #fff; }
+        .card-item .card-actions .btn-block:hover { background: #c82333; }
+        .card-item .card-actions .btn-unblock { background: #28a745; color: #fff; }
+        .card-item .card-actions .btn-unblock:hover { background: #218838; }
+        .footer {
+            background: #36454f !important;
+            color: #fff !important;
+            padding: 0;
+            margin-top: 2rem;
+        }
+        .footer-orange-line { height: 4px; background: linear-gradient(90deg, #ff8303, #ffb04d, #ff8303); width: 100%; }
+        .footer-content { padding: 20px 0 15px; }
+        .footer a { color: #ccc !important; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .footer a:hover { color: #ff8303 !important; }
+        .footer h5 {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.8rem;
+        }
+        .footer .footer-links { list-style: none; padding: 0; }
+        .footer .footer-links li { padding: 4px 0; }
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            max-width: 320px;
+            line-height: 1.6;
+            margin: 0.5rem 0 1rem;
+        }
+        .footer-social {
+            display: flex;
+            gap: 8px;
+        }
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+            color: #fff !important;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        .footer-social a:hover { background: #ff8303 !important; transform: translateY(-2px); }
+        .footer-divider { border-top: 1px solid rgba(255,255,255,0.06); margin: 0.8rem 0 0.6rem; }
+        .footer-copyright { color: rgba(255,255,255,0.35); font-size: 0.75rem; text-align: center; }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-width: 380px;
+            width: 100%;
+        }
+        .toast {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            animation: slideInRight 0.4s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            border-left: 4px solid #ff8303;
+        }
+        .toast.success { border-left-color: #28a745; }
+        .toast.error { border-left-color: #dc3545; }
+        .toast.warning { border-left-color: #ffc107; }
+        .toast.info { border-left-color: #17a2b8; }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .toast .toast-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+        .toast .toast-body { flex: 1; }
+        .toast .toast-body .toast-title { font-weight: 600; font-size: 0.9rem; color: #36454f; }
+        .toast .toast-body .toast-message { font-size: 0.82rem; color: #666; margin-top: 0.1rem; }
+        .toast .toast-close {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0 0.2rem;
+        }
+        .toast .toast-close:hover { color: #333; }
+        @media (max-width: 576px) {
+            .dash-nav { padding: 0.5rem 1rem; flex-direction: column; text-align: center; }
+            .dash-nav .nav-right { justify-content: center; }
+            .card-management-card { padding: 1.2rem; }
+            .card-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="dash-nav">
+        <div class="logo"><h1>ZNBS<span>Bank</span></h1></div>
+        <div class="nav-right">
+            <span class="user-info">Welcome, <strong id="userName">User</strong></span>
+            <a href="/dashboard.html" class="btn-back"><i class="fa fa-arrow-left"></i> Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== CARD MANAGEMENT ===== -->
+    <div class="container">
+
+        <!-- Request New Card -->
+        <div class="card-management-card">
+            <h2><i class="fa fa-credit-card"></i> Request New Card</h2>
+            <form id="cardRequestForm" onsubmit="requestCard(event)">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Card Type</label>
+                            <select id="cardType" required>
+                                <option value="">Select card type</option>
+                                <option value="Debit Card">💳 Debit Card</option>
+                                <option value="Credit Card">💳 Credit Card</option>
+                                <option value="Prepaid Card">💳 Prepaid Card</option>
+                                <option value="Business Card">💳 Business Card</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Card Color</label>
+                            <select id="cardColor" required>
+                                <option value="">Select color</option>
+                                <option value="#36454f">Classic Black</option>
+                                <option value="#ff8303">ZNBS Orange</option>
+                                <option value="#28a745">Green</option>
+                                <option value="#17a2b8">Blue</option>
+                                <option value="#6f42c1">Purple</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Card Name (as shown on card)</label>
+                    <input type="text" id="cardName" placeholder="Enter name for card" required>
+                </div>
+                <div class="form-group">
+                    <label>Daily Limit (ZMW)</label>
+                    <input type="number" id="dailyLimit" placeholder="Enter daily spending limit" value="10000" required>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fa fa-plus"></i> Request Card</button>
+            </form>
+        </div>
+
+        <!-- My Cards -->
+        <div class="card-management-card">
+            <h2><i class="fa fa-credit-card"></i> My Cards</h2>
+            <div class="card-grid" id="cardGrid">
+                <!-- Cards rendered by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Card Settings -->
+        <div class="card-management-card">
+            <h2><i class="fa fa-cog"></i> Card Settings</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Default Card</label>
+                        <select id="defaultCard" onchange="setDefaultCard()">
+                            <option value="">Select default card</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Card Notifications</label>
+                        <select id="cardNotifications" onchange="updateCardNotifications()">
+                            <option value="all">All Transactions</option>
+                            <option value="large">Large Transactions Only</option>
+                            <option value="none">None</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>International Usage</label>
+                        <select id="internationalUsage" onchange="updateInternationalUsage()">
+                            <option value="enabled">Enabled</option>
+                            <option value="disabled">Disabled</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-orange-line"></div>
+        <div class="footer-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 footer-brand">
+                        <img src="images/logo-caption.png" alt="ZNBS" style="max-height:46px;margin-bottom:8px;">
+                        <p>Trusted mortgage and savings solutions for individuals, businesses, and communities across Zambia.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fa fa-facebook"></i></a>
+                            <a href="#"><i class="fa fa-instagram"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                            <a href="#"><i class="fa fa-youtube-play"></i></a>
+                            <a href="#"><i class="fa fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>About Us</h5>
+                        <ul class="footer-links">
+                            <li><a href="/aboutus.html">History</a></li>
+                            <li><a href="/management.html">Our Management Team</a></li>
+                            <li><a href="/policies.html">Trust &amp; Compliance</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Loans</h5>
+                        <ul class="footer-links">
+                            <li><a href="/mortgageloans.html">Home Loan</a></li>
+                            <li><a href="/bankingloans.html">Personal Loan</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Useful Links</h5>
+                        <ul class="footer-links">
+                            <li><a href="/downloads.html">Downloads</a></li>
+                            <li><a href="/branchlocator.html">Branch Contact</a></li>
+                            <li><a href="/faq.html">Help &amp; FAQs</a></li>
+                            <li><a href="/news.html">News</a></li>
+                            <li><a href="/announcements.html">Announcements</a></li>
+                            <li><a href="/complaint.html">Complaint</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Rates &amp; Charges</h5>
+                        <ul class="footer-links">
+                            <li><a href="files/UPDATED_TARRIF_CHARGES_2025.pdf" target="_blank">Tariff guides</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-copyright">
+                    &copy; 2026 Zambia National Building Society. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // TOAST NOTIFICATIONS
+        // ============================================================
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.innerHTML = '<div class="toast-icon">' + (icons[type] || 'ℹ️') + '</div>' +
+                '<div class="toast-body">' +
+                    '<div class="toast-title">' + title + '</div>' +
+                    '<div class="toast-message">' + message + '</div>' +
+                '</div>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(100px)';
+                    toast.style.transition = '0.3s';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        // ============================================================
+        // CARD DATA
+        // ============================================================
+        let cards = [
+            {
+                id: 1,
+                type: 'Debit Card',
+                number: '4532 1234 5678 9012',
+                name: 'John Doe',
+                expiry: '12/28',
+                cvv: '123',
+                status: 'active',
+                color: '#36454f',
+                dailyLimit: 10000
+            },
+            {
+                id: 2,
+                type: 'Credit Card',
+                number: '4532 9876 5432 1098',
+                name: 'John Doe',
+                expiry: '06/27',
+                cvv: '456',
+                status: 'active',
+                color: '#ff8303',
+                dailyLimit: 20000
+            }
+        ];
+
+        // ============================================================
+        // RENDER CARDS
+        // ============================================================
+        function renderCards() {
+            const grid = document.getElementById('cardGrid');
+            if (cards.length === 0) {
+                grid.innerHTML = `
+                    <div style="text-align:center;color:#999;padding:2rem 0;width:100%;">
+                        <i class="fa fa-credit-card" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>
+                        No cards found. Request a new card above.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = cards.map(card => `
+                <div class="card-item" style="background: linear-gradient(135deg, ${card.color}, ${card.color}dd);">
+                    <div class="card-type">${card.type}</div>
+                    <div class="card-number">${card.number}</div>
+                    <div class="card-details">
+                        <span>${card.name}</span>
+                        <span>Exp: ${card.expiry}</span>
+                    </div>
+                    <div>
+                        <span class="card-status ${card.status}">${card.status.toUpperCase()}</span>
+                        <span style="font-size:0.7rem;opacity:0.7;margin-left:0.5rem;">Daily Limit: K ${card.dailyLimit.toLocaleString()}</span>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-freeze" onclick="freezeCard(${card.id})">Freeze</button>
+                        <button class="btn-block" onclick="blockCard(${card.id})">Block</button>
+                        <button class="btn-unblock" onclick="unblockCard(${card.id})">Unblock</button>
+                        <button onclick="showCardDetails(${card.id})" style="background:#17a2b8;color:#fff;">Details</button>
+                    </div>
+                </div>
+            `).join('');
+
+            // Update default card dropdown
+            const defaultCardSelect = document.getElementById('defaultCard');
+            defaultCardSelect.innerHTML = '<option value="">Select default card</option>';
+            cards.forEach(card => {
+                defaultCardSelect.innerHTML += `<option value="${card.id}">${card.type} - ${card.number.slice(-4)}</option>`;
+            });
+        }
+
+        // ============================================================
+        // CARD ACTIONS
+        // ============================================================
+        function requestCard(e) {
+            e.preventDefault();
+            const type = document.getElementById('cardType').value;
+            const color = document.getElementById('cardColor').value;
+            const name = document.getElementById('cardName').value;
+            const dailyLimit = document.getElementById('dailyLimit').value;
+
+            if (!type || !color || !name) {
+                showToast('error', 'Error', 'Please fill in all fields');
+                return;
+            }
+
+            const newCard = {
+                id: cards.length + 1,
+                type: type,
+                number: '4532 ' + String(Math.floor(Math.random() * 10000)).padStart(4, '0') + ' ' + 
+                       String(Math.floor(Math.random() * 10000)).padStart(4, '0') + ' ' + 
+                       String(Math.floor(Math.random() * 10000)).padStart(4, '0'),
+                name: name,
+                expiry: String(Math.floor(Math.random() * 12) + 1).padStart(2, '0') + '/' + 
+                       String(parseInt(new Date().getFullYear().toString().slice(-2)) + 3),
+                cvv: String(Math.floor(Math.random() * 900) + 100),
+                status: 'active',
+                color: color,
+                dailyLimit: parseFloat(dailyLimit) || 10000
+            };
+
+            cards.push(newCard);
+            renderCards();
+            document.getElementById('cardRequestForm').reset();
+            showToast('success', 'Card Requested', 'Your card has been requested successfully!');
+        }
+
+        function freezeCard(id) {
+            const card = cards.find(c => c.id === id);
+            if (card) {
+                card.status = 'frozen';
+                renderCards();
+                showToast('warning', 'Card Frozen', 'Your card has been frozen successfully.');
+            }
+        }
+
+        function blockCard(id) {
+            const card = cards.find(c => c.id === id);
+            if (card) {
+                card.status = 'blocked';
+                renderCards();
+                showToast('error', 'Card Blocked', 'Your card has been blocked successfully.');
+            }
+        }
+
+        function unblockCard(id) {
+            const card = cards.find(c => c.id === id);
+            if (card) {
+                card.status = 'active';
+                renderCards();
+                showToast('success', 'Card Unblocked', 'Your card has been unblocked successfully.');
+            }
+        }
+
+        function showCardDetails(id) {
+            const card = cards.find(c => c.id === id);
+            if (card) {
+                showToast('info', 'Card Details', 
+                    `Type: ${card.type}\nNumber: ${card.number}\nName: ${card.name}\nExpiry: ${card.expiry}\nStatus: ${card.status}`
+                );
+            }
+        }
+
+        function setDefaultCard() {
+            const value = document.getElementById('defaultCard').value;
+            if (value) {
+                showToast('success', 'Default Card', 'Default card updated successfully!');
+            }
+        }
+
+        function updateCardNotifications() {
+            const value = document.getElementById('cardNotifications').value;
+            showToast('success', 'Notifications', 'Card notification settings updated!');
+        }
+
+        function updateInternationalUsage() {
+            const value = document.getElementById('internationalUsage').value;
+            showToast('success', 'International Usage', 'International usage settings updated!');
+        }
+
+        // ============================================================
+        // INITIALIZE
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('znbs_user') || '{"full_name":"User"}');
+            document.getElementById('userName').textContent = user.full_name || 'User';
+            renderCards();
+        });
+    </script>
+
+</body>
+</html>

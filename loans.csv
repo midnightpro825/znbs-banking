@@ -1,0 +1,9 @@
+username,type,amount,balance,interest_rate,term_months,status,application_date
+username,type,amount,balance,interest_rate,term_months,status,application_date
+simmonassist,Auto Loan,10000,10000,14,12,pending,2026-06-28T12:47:42.523Z
+username,type,amount,balance,interest_rate,term_months,status,application_date
+simmonassist,Personal Loan,10000,10000,18,12,pending,2026-06-28T12:47:51.936Z
+username,type,amount,balance,interest_rate,term_months,status,application_date
+simmonassist,Personal Loan,10000,10000,18,12,pending,2026-06-28T12:48:01.641Z
+username,type,amount,balance,interest_rate,term_months,status,application_date,documents
+demo,Mortgage Loan,1000000,1000000,12.5,12,pending,2026-06-28T14:47:25.258Z,Uploaded

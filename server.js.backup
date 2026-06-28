@@ -1,0 +1,1034 @@
+﻿const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const querystring = require('querystring');
+
+const PORT = 3000;
+const CSV_FILE = path.join(__dirname, 'users.csv');
+
+// ============================================================
+// USER MANAGEMENT
+// ============================================================
+
+function getUsers() {
+    try {
+        if (!fs.existsSync(CSV_FILE)) {
+            fs.writeFileSync(CSV_FILE, 'username,email,password_hash,full_name,phone,role\n');
+            return [];
+        }
+        const data = fs.readFileSync(CSV_FILE, 'utf8');
+        const lines = data.trim().split('\n');
+        if (lines.length < 2) return [];
+        
+        const headers = lines[0].split(',');
+        return lines.slice(1).map(line => {
+            const values = line.split(',');
+            const user = {};
+            headers.forEach((h, i) => user[h.trim()] = (values[i] || '').trim());
+            return user;
+        });
+    } catch (err) {
+        return [];
+    }
+}
+
+function saveUsers(users) {
+    const headers = ['username', 'email', 'password_hash', 'full_name', 'phone', 'role'];
+    let csv = headers.join(',') + '\n';
+    users.forEach(u => {
+        csv += headers.map(h => u[h] || '').join(',') + '\n';
+    });
+    fs.writeFileSync(CSV_FILE, csv);
+}
+
+function hashPassword(password) {
+    return crypto.createHash('sha256').update(password).digest('base64');
+}
+
+function findUser(users, identifier) {
+    return users.find(u => 
+        u.username && u.username.toLowerCase() === identifier.toLowerCase() ||
+        u.email && u.email.toLowerCase() === identifier.toLowerCase()
+    );
+}
+
+// ============================================================
+// HTML PAGES
+// ============================================================
+
+// LOGIN PAGE
+function getLoginPage(error, success) {
+    return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Online Banking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #36454f 0%, #2d3a42 100%);
+        }
+        .container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 440px;
+            padding: 2.5rem;
+            animation: slideUp 0.5s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo .bank-icon {
+            display: inline-block;
+            background: #ff8303;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            line-height: 60px;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #36454f;
+        }
+        .logo h1 span { color: #ff8303; }
+        .logo .tagline {
+            color: #999;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        h2 {
+            text-align: center;
+            color: #36454f;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.85rem;
+            margin-bottom: 0.4rem;
+        }
+        .form-group label .required { color: #dc3545; }
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .form-group input:focus {
+            border-color: #ff8303;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255,131,3,0.1);
+        }
+        .form-group input::placeholder { color: #bbb; }
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.5rem 0 1.2rem;
+            font-size: 0.85rem;
+        }
+        .form-options label {
+            color: #666;
+            cursor: pointer;
+        }
+        .form-options a {
+            color: #ff8303;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .form-options a:hover { text-decoration: underline; }
+        .btn-primary {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #ff8303, #e07000);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,131,3,0.3);
+        }
+        .btn-secondary {
+            width: 100%;
+            padding: 0.9rem;
+            background: transparent;
+            color: #ff8303;
+            border: 2px solid #ff8303;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin-top: 0.8rem;
+        }
+        .btn-secondary:hover {
+            background: #ff8303;
+            color: #fff;
+        }
+        .message {
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: ${error || success ? 'block' : 'none'};
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        .divider {
+            text-align: center;
+            margin: 1.2rem 0;
+            position: relative;
+        }
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e9ecef;
+        }
+        .divider span {
+            background: #fff;
+            padding: 0 1rem;
+            color: #999;
+            font-size: 0.8rem;
+            position: relative;
+            font-weight: 600;
+        }
+        .security-badge {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            color: #aaa;
+        }
+        .security-badge i { color: #28a745; }
+        .register-link {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .register-link a {
+            color: #ff8303;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .register-link a:hover { text-decoration: underline; }
+        @media (max-width: 480px) {
+            .container { padding: 1.5rem; }
+            .logo h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="bank-icon">🏦</div>
+            <h1>ZNBS<span>Bank</span></h1>
+            <div class="tagline">Secure Online Banking</div>
+        </div>
+        
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to your account</p>
+        
+        ${error ? `<div class="message error">${error}</div>` : ''}
+        ${success ? `<div class="message success">${success}</div>` : ''}
+        
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label>Username or Email <span class="required">*</span></label>
+                <input type="text" name="username" placeholder="Enter your username or email" required autofocus>
+            </div>
+            <div class="form-group">
+                <label>Password <span class="required">*</span></label>
+                <input type="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <div class="form-options">
+                <label><input type="checkbox" name="remember"> Remember me</label>
+                <a href="#">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+        
+        <div class="divider"><span>New to ZNBS?</span></div>
+        
+        <button class="btn-secondary" onclick="location.href='/register'">Create Account</button>
+        
+        <div class="security-badge">
+            🔒 Secured by SSL Encryption
+        </div>
+    </div>
+</body>
+</html>
+    `;
+}
+
+// REGISTER PAGE
+function getRegisterPage(error, success) {
+    return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Create Account</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            background: linear-gradient(135deg, #36454f 0%, #2d3a42 100%);
+        }
+        .container {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 480px;
+            padding: 2.5rem;
+            animation: slideUp 0.5s ease;
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .logo .bank-icon {
+            display: inline-block;
+            background: #ff8303;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            line-height: 50px;
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #36454f;
+        }
+        .logo h1 span { color: #ff8303; }
+        .logo .tagline {
+            color: #999;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        h2 {
+            text-align: center;
+            color: #36454f;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 1.2rem;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.8rem;
+            margin-bottom: 0.3rem;
+        }
+        .form-group label .required { color: #dc3545; }
+        .form-group input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .form-group input:focus {
+            border-color: #ff8303;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255,131,3,0.1);
+        }
+        .form-group input::placeholder { color: #bbb; }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, #ff8303, #e07000);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin-top: 0.5rem;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255,131,3,0.3);
+        }
+        .btn-secondary {
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            color: #ff8303;
+            border: 2px solid #ff8303;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+            margin-top: 0.8rem;
+        }
+        .btn-secondary:hover {
+            background: #ff8303;
+            color: #fff;
+        }
+        .message {
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            margin: 0.8rem 0;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: ${error || success ? 'block' : 'none'};
+        }
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        .login-link {
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .login-link a {
+            color: #ff8303;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .login-link a:hover { text-decoration: underline; }
+        .password-requirements {
+            font-size: 0.7rem;
+            color: #999;
+            margin-top: 0.3rem;
+            padding: 0.3rem 0.5rem;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        .password-requirements .valid { color: #28a745; }
+        .password-requirements .invalid { color: #dc3545; }
+        .divider {
+            text-align: center;
+            margin: 1rem 0;
+            position: relative;
+        }
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e9ecef;
+        }
+        .divider span {
+            background: #fff;
+            padding: 0 1rem;
+            color: #999;
+            font-size: 0.8rem;
+            position: relative;
+            font-weight: 600;
+        }
+        @media (max-width: 480px) {
+            .container { padding: 1.2rem; max-height: 98vh; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+            .logo h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <div class="bank-icon">🏦</div>
+            <h1>ZNBS<span>Bank</span></h1>
+            <div class="tagline">Open Your Account</div>
+        </div>
+        
+        <h2>Create Account</h2>
+        <p class="subtitle">Join ZNBS and start banking today</p>
+        
+        ${error ? `<div class="message error">${error}</div>` : ''}
+        ${success ? `<div class="message success">${success}</div>` : ''}
+        
+        <form method="POST" action="/register" onsubmit="return validateForm()">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Username <span class="required">*</span></label>
+                    <input type="text" name="username" placeholder="Choose username" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone <span class="required">*</span></label>
+                    <input type="tel" name="phone" placeholder="+260 97 XXXXXX" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Full Name <span class="required">*</span></label>
+                <input type="text" name="full_name" placeholder="Enter your full name" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Email Address <span class="required">*</span></label>
+                <input type="email" name="email" placeholder="Enter your email address" required>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Password <span class="required">*</span></label>
+                    <input type="password" name="password" placeholder="Create password" required minlength="8" id="password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password <span class="required">*</span></label>
+                    <input type="password" name="confirm_password" placeholder="Confirm password" required>
+                </div>
+            </div>
+            
+            <div class="password-requirements">
+                <span id="lengthCheck">🔴</span> 8+ characters &nbsp;|&nbsp;
+                <span id="upperCheck">🔴</span> Uppercase &nbsp;|&nbsp;
+                <span id="numberCheck">🔴</span> Number
+            </div>
+            
+            <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+        
+        <div class="divider"><span>Already have an account?</span></div>
+        
+        <button class="btn-secondary" onclick="location.href='/'">Sign In</button>
+        
+        <div class="login-link">
+            <a href="/">← Back to Login</a>
+        </div>
+    </div>
+    
+    <script>
+        // Password strength checker
+        document.getElementById('password').addEventListener('input', function() {
+            const pwd = this.value;
+            
+            const lengthOk = pwd.length >= 8;
+            const upperOk = /[A-Z]/.test(pwd);
+            const numberOk = /[0-9]/.test(pwd);
+            
+            document.getElementById('lengthCheck').textContent = lengthOk ? '🟢' : '🔴';
+            document.getElementById('lengthCheck').className = lengthOk ? 'valid' : 'invalid';
+            
+            document.getElementById('upperCheck').textContent = upperOk ? '🟢' : '🔴';
+            document.getElementById('upperCheck').className = upperOk ? 'valid' : 'invalid';
+            
+            document.getElementById('numberCheck').textContent = numberOk ? '🟢' : '🔴';
+            document.getElementById('numberCheck').className = numberOk ? 'valid' : 'invalid';
+        });
+        
+        // Form validation
+        function validateForm() {
+            const password = document.querySelector('input[name="password"]').value;
+            const confirm = document.querySelector('input[name="confirm_password"]').value;
+            
+            if (password !== confirm) {
+                alert('Passwords do not match!');
+                return false;
+            }
+            
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters!');
+                return false;
+            }
+            
+            return true;
+        }
+    </script>
+</body>
+</html>
+    `;
+}
+
+// DASHBOARD
+function getDashboard(user) {
+    const accountNumber = 'ZNBS-' + String(Math.floor(Math.random() * 999999)).padStart(6, '0');
+    return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        .nav {
+            background: #36454f;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .nav .logo h1 {
+            font-size: 1.3rem;
+            color: #fff;
+        }
+        .nav .logo h1 span { color: #ff8303; }
+        .nav .user-info {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+        }
+        .nav .user-info strong { color: #fff; }
+        .nav .btn-logout {
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .nav .btn-logout:hover { background: #dc3545; }
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .welcome {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            margin-bottom: 1.5rem;
+        }
+        .welcome h2 {
+            color: #36454f;
+            font-size: 1.5rem;
+        }
+        .welcome h2 span { color: #ff8303; }
+        .welcome p { color: #888; margin-top: 0.3rem; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border-left: 4px solid #ff8303;
+        }
+        .stat-card .label {
+            color: #999;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #36454f;
+            margin-top: 0.2rem;
+        }
+        .stat-card .value.small { font-size: 1rem; font-family: monospace; }
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .actions a {
+            padding: 1rem;
+            text-align: center;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        .actions .btn-primary-q {
+            background: #ff8303;
+            color: #fff;
+        }
+        .actions .btn-primary-q:hover {
+            background: #e07000;
+            transform: translateY(-2px);
+        }
+        .actions .btn-outline-q {
+            background: #fff;
+            border-color: #ff8303;
+            color: #ff8303;
+        }
+        .actions .btn-outline-q:hover {
+            background: #ff8303;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .actions .btn-green-q {
+            background: #28a745;
+            color: #fff;
+        }
+        .actions .btn-green-q:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            color: #999;
+            font-size: 0.8rem;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 2rem;
+        }
+        .footer i { color: #28a745; }
+        @media (max-width: 480px) {
+            .nav { flex-direction: column; gap: 0.5rem; padding: 0.8rem; text-align: center; }
+            .stats { grid-template-columns: 1fr 1fr; }
+            .actions { grid-template-columns: 1fr 1fr; }
+            .container { padding: 0 0.8rem; }
+            .welcome { padding: 1.2rem; }
+            .welcome h2 { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="logo">
+            <h1>ZNBS<span>Bank</span></h1>
+        </div>
+        <div class="user-info">
+            👋 Welcome, <strong>${user.full_name}</strong>
+        </div>
+        <button class="btn-logout" onclick="location.href='/logout'">Logout</button>
+    </nav>
+    
+    <div class="container">
+        <div class="welcome">
+            <h2>Welcome back, <span>${user.full_name}</span> 👋</h2>
+            <p>Here's a summary of your account activity.</p>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="label">Total Balance</div>
+                <div class="value">K 0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Savings</div>
+                <div class="value">K 0.00</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Account Number</div>
+                <div class="value small">${accountNumber}</div>
+            </div>
+            <div class="stat-card">
+                <div class="label">Member Since</div>
+                <div class="value" style="font-size:1rem;">${new Date().toLocaleDateString()}</div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="#" class="btn-primary-q">💰 Transfer</a>
+            <a href="#" class="btn-green-q">📱 Mobile Money</a>
+            <a href="#" class="btn-outline-q">📊 Statement</a>
+            <a href="#" class="btn-outline-q">🏠 Loans</a>
+            <a href="#" class="btn-outline-q">💳 Cards</a>
+            <a href="#" class="btn-outline-q">🔧 Settings</a>
+        </div>
+        
+        <div style="background:#fff;border-radius:14px;padding:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.04);">
+            <h3 style="color:#36454f;margin-bottom:1rem;">Recent Transactions</h3>
+            <p style="color:#999;text-align:center;padding:2rem 0;">No transactions yet. Start banking today!</p>
+        </div>
+        
+        <div class="footer">
+            &copy; 2026 ZNBS Bank. All rights reserved. | 🔒 Secure Connection
+        </div>
+    </div>
+</body>
+</html>
+    `;
+}
+
+// ============================================================
+// SERVER
+// ============================================================
+
+const server = http.createServer((req, res) => {
+    const url = req.url;
+    const method = req.method;
+
+    console.log(`${method} ${url}`);
+
+    // LOGIN PAGE
+    if (method === 'GET' && (url === '/' || url === '/login' || url === '/login.html' || url === '/znbs-login.html')) {
+        const error = require('url').parse(url, true).query.error || null;
+        const success = require('url').parse(url, true).query.success || null;
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.end(getLoginPage(error, success));
+    }
+    
+    // REGISTER PAGE
+    else if (method === 'GET' && (url === '/register' || url === '/register.html')) {
+        const error = require('url').parse(url, true).query.error || null;
+        const success = require('url').parse(url, true).query.success || null;
+        res.writeHead(200, { 'Content-Type': 'text/html' });
+        res.end(getRegisterPage(error, success));
+    }
+    
+    // LOGIN POST
+    else if (method === 'POST' && url === '/login') {
+        let body = '';
+        req.on('data', chunk => body += chunk);
+        req.on('end', () => {
+            const params = querystring.parse(body);
+            const username = params.username.trim();
+            const password = params.password;
+            
+            const users = getUsers();
+            const user = findUser(users, username);
+            
+            if (!user) {
+                res.writeHead(302, { Location: '/login?error=User not found. Please register.' });
+                res.end();
+                return;
+            }
+            
+            const hashed = hashPassword(password);
+            if (user.password_hash !== hashed) {
+                res.writeHead(302, { Location: '/login?error=Invalid password. Try again.' });
+                res.end();
+                return;
+            }
+            
+            res.writeHead(200, { 'Content-Type': 'text/html' });
+            res.end(getDashboard(user));
+        });
+    }
+    
+    // REGISTER POST
+    else if (method === 'POST' && url === '/register') {
+        let body = '';
+        req.on('data', chunk => body += chunk);
+        req.on('end', () => {
+            const params = querystring.parse(body);
+            const username = params.username.trim();
+            const email = params.email.trim();
+            const password = params.password;
+            const confirm = params.confirm_password;
+            const fullName = params.full_name.trim();
+            const phone = params.phone.trim();
+            
+            if (!username || !email || !password || !fullName || !phone) {
+                res.writeHead(302, { Location: '/register?error=All fields are required.' });
+                res.end();
+                return;
+            }
+            
+            if (password !== confirm) {
+                res.writeHead(302, { Location: '/register?error=Passwords do not match.' });
+                res.end();
+                return;
+            }
+            
+            if (password.length < 8) {
+                res.writeHead(302, { Location: '/register?error=Password must be 8+ characters.' });
+                res.end();
+                return;
+            }
+            
+            const users = getUsers();
+            
+            if (findUser(users, username)) {
+                res.writeHead(302, { Location: '/register?error=Username already taken.' });
+                res.end();
+                return;
+            }
+            
+            if (users.some(u => u.email && u.email.toLowerCase() === email.toLowerCase())) {
+                res.writeHead(302, { Location: '/register?error=Email already registered.' });
+                res.end();
+                return;
+            }
+            
+            const newUser = {
+                username: username,
+                email: email,
+                password_hash: hashPassword(password),
+                full_name: fullName,
+                phone: phone,
+                role: 'customer'
+            };
+            
+            users.push(newUser);
+            saveUsers(users);
+            
+            res.writeHead(302, { Location: '/login?success=Account created! Please login.' });
+            res.end();
+        });
+    }
+    
+    // LOGOUT
+    else if (method === 'GET' && url === '/logout') {
+        res.writeHead(302, { Location: '/login' });
+        res.end();
+    }
+    
+    // 404 - Serve static files if they exist
+    else {
+        // Try to serve static file
+        const filePath = path.join(__dirname, url);
+        if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+            const ext = path.extname(filePath);
+            const contentType = {
+                '.html': 'text/html',
+                '.css': 'text/css',
+                '.js': 'application/javascript',
+                '.png': 'image/png',
+                '.jpg': 'image/jpeg',
+                '.gif': 'image/gif',
+                '.svg': 'image/svg+xml'
+            }[ext] || 'text/plain';
+            
+            fs.readFile(filePath, (err, data) => {
+                if (err) {
+                    res.writeHead(404);
+                    res.end('404 - File not found');
+                } else {
+                    res.writeHead(200, { 'Content-Type': contentType });
+                    res.end(data);
+                }
+            });
+        } else {
+            res.writeHead(404, { 'Content-Type': 'text/plain' });
+            res.end('404 - Page not found. Try: /login or /register');
+        }
+    }
+});
+
+server.listen(PORT, () => {
+    console.log('='.repeat(50));
+    console.log('🏦 ZNBS BANK SERVER');
+    console.log('='.repeat(50));
+    console.log(`✅ Server: http://localhost:${PORT}`);
+    console.log(`🔑 Login: http://localhost:${PORT}/login`);
+    console.log(`📝 Register: http://localhost:${PORT}/register`);
+    console.log('='.repeat(50));
+    console.log('📋 Test Login:');
+    console.log('   Username: simmonassist');
+    console.log('   Password: Password123!');
+    console.log('='.repeat(50));
+});

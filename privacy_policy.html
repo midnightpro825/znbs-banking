@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#36454F">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/x-icon" href="images/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+    integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <title>ZNBS - Privacy Policy</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* ===== TOP NAVIGATION ===== */
+    .navbar {
+      background: #36454f !important;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    .navbar .nav-link {
+      color: rgba(255,255,255,0.92) !important;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      transition: 0.3s;
+    }
+    .navbar .nav-link:hover {
+      color: #ff8303 !important;
+      background: rgba(255,255,255,0.06);
+    }
+    .navbar .nav-link.active {
+      color: #fff !important;
+      background: #ff8303 !important;
+    }
+    .navbar .dropdown-menu {
+      background: #fff !important;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+      border: none;
+      padding: 0.5rem 0;
+    }
+    .navbar .dropdown-item {
+      color: #36454f !important;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 0.5rem 1.2rem;
+      transition: 0.3s;
+    }
+    .navbar .dropdown-item:hover {
+      background: #ff8303 !important;
+      color: #fff !important;
+    }
+    .logo-caption { max-height: 46px; width: auto; }
+    .btn-online-banking {
+      background: #ff8303 !important;
+      border: none !important;
+      color: #fff !important;
+      border-radius: 999px;
+      padding: 0.4rem 1.3rem;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .btn-online-banking:hover {
+      background: #e07000 !important;
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO BANNER ===== */
+    .privacy-hero {
+      margin-top: 5rem;
+      position: relative;
+      background: linear-gradient(135deg, #2d3a42, #36454f);
+      padding: 2rem 0;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    .privacy-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0%, rgba(255,131,3,0.06) 100%);
+      pointer-events: none;
+    }
+    .privacy-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .privacy-hero h1 span { color: #ff8303; }
+
+    /* ===== CONTENT ===== */
+    .privacy-section {
+      padding: 2rem 0 3.5rem;
+      background: #fff;
+    }
+    .privacy-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2rem 2.5rem;
+      background: #f8f9fa;
+      border-radius: 14px;
+      border: 1px solid #f0f0f0;
+    }
+    .privacy-content h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #36454f;
+      margin-top: 2rem;
+      margin-bottom: 0.8rem;
+    }
+    .privacy-content h2:first-of-type { margin-top: 0; }
+    .privacy-content h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ff8303;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .privacy-content h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #36454f;
+      margin-top: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+    .privacy-content p {
+      font-size: 0.95rem;
+      color: #444;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .privacy-content ul {
+      color: #444;
+      line-height: 1.7;
+      padding-left: 1.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .privacy-content ul li {
+      margin-bottom: 0.3rem;
+    }
+    .privacy-content .kicker {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #ff8303;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+    .privacy-content .policy-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #36454f;
+      margin-top: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #36454f !important;
+      color: #fff !important;
+      padding: 0;
+    }
+    .footer-orange-line {
+      height: 4px;
+      background: linear-gradient(90deg, #ff8303, #ffb04d, #ff8303);
+      width: 100%;
+    }
+    .footer-content { padding: 30px 0 15px; }
+    .footer a {
+      color: #ccc !important;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    .footer a:hover { color: #ff8303 !important; }
+    .footer h5 {
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.8rem;
+    }
+    .footer .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    .footer .footer-links li { padding: 4px 0; }
+    .footer-brand p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      max-width: 320px;
+      line-height: 1.6;
+      margin: 0.5rem 0 1rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 8px;
+    }
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      color: #fff !important;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+    .footer-social a:hover {
+      background: #ff8303 !important;
+      transform: translateY(-2px);
+    }
+    .footer-divider {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin: 1rem 0 0.8rem;
+    }
+    .footer-copyright {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .znbs-float-stack {
+      position: fixed;
+      z-index: 1030;
+      bottom: max(1.5rem, env(safe-area-inset-bottom, 0px) + 0.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      pointer-events: none;
+    }
+    .znbs-float-stack--left {
+      right: auto;
+      left: max(1.5rem, env(safe-area-inset-left, 0px) + 0.5rem);
+      align-items: flex-start;
+    }
+    .znbs-float-stack--right {
+      left: auto;
+      right: max(1.5rem, env(safe-area-inset-right, 0px) + 0.5rem);
+      align-items: flex-end;
+    }
+    .znbs-float-stack > a { pointer-events: auto; }
+    .znbs-float-apply {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem 0.5rem 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff !important;
+      text-decoration: none !important;
+      background: linear-gradient(145deg, #ff8f1a, #ff8303, #f07800);
+      border-radius: 999px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: 0.3s;
+      line-height: 1.2;
+    }
+    .znbs-float-apply:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.26);
+    }
+    .znbs-float-apply-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      color: #ff8303;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 768px) {
+      .privacy-hero h1 { font-size: 1.8rem; }
+      .privacy-content { padding: 1.5rem; }
+    }
+    @media (max-width: 576px) {
+      .privacy-content { padding: 1rem; }
+      .znbs-float-apply { font-size: 0.75rem; padding: 0.4rem 0.7rem 0.4rem 0.4rem; }
+      .znbs-float-apply-icon { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <div class="container-fluid my-1">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index-full.html">
+          <div class="group-1 group">
+            <img class="logo-caption" src="images/logo-caption.png" alt="ZNBS">
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index-full.html">Home</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">About Us</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="aboutus.html">About Us</a></li>
+                <li><a class="dropdown-item" href="management.html">Senior Management</a></li>
+                <li><a class="dropdown-item" href="boardteam.html">Board of Directors</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+            <li class="nav-item"><a class="nav-link" href="announcements.html">Announcements</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Banking & Mortgages</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="savingsaccounts.html">Types of Accounts <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="savingsaccounts.html">Savings Accounts</a></li>
+                    <li><a class="dropdown-item" href="investimentaccounts.html">Investment Accounts</a></li>
+                    <li><a class="dropdown-item" href="businessaccounts.html">Business Accounts</a></li>
+                  </ul>
+                </li>
+                <li><a class="dropdown-item" href="#">Digital Banking <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="mobilebanking.html">Mobile Banking</a></li>
+                    <li><a class="dropdown-item" href="internetbanking.html">Internet Banking</a></li>
+                    <li><a class="dropdown-item" href="agencybanking.html">Agency Banking</a></li>
+                  </ul>
+                </li>
+                <li><a class="dropdown-item" href="bankingloans.html">Banking Loans</a></li>
+                <li><a class="dropdown-item" href="mortgageloans.html">Mortgages <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="mortgageloans.html">Mortgage Loan</a></li>
+                    <li><a class="dropdown-item" href="mortgagerequirements.html">Mortgage Requirements</a></li>
+                    <li><a class="dropdown-item" href="diasporamortgage.html">Diaspora Mortgage</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" target="_blank" href="https://property.znbs.co.zm/">Properties & Estates</a></li>
+            <li class="nav-item"><a class="nav-link" href="downloads.html">Downloads</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link active dropdown-toggle" href="contactus.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Contact Us</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="branchlocator.html">Branch Contact</a></li>
+                <li><a class="dropdown-item" href="faq.html">Help & FAQs</a></li>
+                <li><a class="dropdown-item" href="policies.html">Trust & Compliance</a></li>
+                <li><a class="dropdown-item" href="contactus.html">Contact Us</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="znbs-login.html"><button type="button" class="btn-online-banking mx-3 text-center">Online Banking</button></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="privacy-hero">
+    <div class="container">
+      <h1>Privacy <span>Policy</span></h1>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <section class="privacy-section">
+    <div class="container">
+      <div class="privacy-content">
+        <p class="kicker">ZNBS</p>
+        <h1 class="policy-title">ZNBS Data Protection and Privacy Policy Statement</h1>
+
+        <p>Thank you for choosing our Digital Platforms. This Privacy Policy Statement outlines the information Zambia National Building Society (ZNBS) collects, how it is used and the choices you have concerning your information. By using the ZNBS Digital Platforms, you agree to the terms of this Privacy Policy Statement. ZNBS is committed to protecting the integrity, confidentiality, and security of all company data, including personal data, regardless of its source, ownership, or storage medium.</p>
+
+        <h2>Privacy Statement</h2>
+        <p>ZNBS, as your data collector, controller, and processor, is committed to complying with national and international data protection laws and regulations in safeguarding the privacy, confidentiality, and trust of the data subjects and the security of all data.</p>
+        <p>Personal Data comprises all the details that ZNBS holds or collects about you, directly or indirectly, including your name, identification number, location data, transactions, financial information, interactions and dealings with ZNBS. This includes information received from third parties, collected using ZNBS website, cookies and the ZNBS electronic banking services.</p>
+        <p>This policy statement, together with ZNBS Terms and Conditions for ZNBS Accounts, sets out the basis on which any Personal Data ZNBS collects from you, or that you provide to ZNBS online or offline, will be processed by ZNBS. Please read the following carefully to understand ZNBS views and practices regarding your Personal Data and how ZNBS will treat it. ZNBS will process all your Personal Data strictly for the intended purpose, and in accordance with applicable Data Protection laws and international best practices around Data Protection.</p>
+
+        <h2>1. Purposes for which ZNBS may process your Personal Data</h2>
+        <p>Data processing includes any operation or set of operations performed on Personal Data, whether by automated means, including collection, recording, storage, use, copying, and transfer. ZNBS will collect and process your Personal Data for purposes including:</p>
+        <ul>
+          <li>Complying with legal and regulatory requirements and conditions set as mandatory for the conduct of banking business in Zambia and internationally.</li>
+          <li>Establishing and maintaining the contractual relationship between ZNBS and yourself.</li>
+          <li>Enabling ZNBS to provide a wide range of banking services to you.</li>
+          <li>Developing, testing, and improving banking products and services.</li>
+          <li>Disclosing and obtaining information from Credit Reference Bureaus regarding your credit history.</li>
+          <li>Operational purposes.</li>
+          <li>Protecting the legitimate interests of ZNBS.</li>
+        </ul>
+
+        <h2>2. Sharing of personally identifiable information</h2>
+        <p>Please note that ZNBS may share your Personal Data as required by law or by order of any competent court or (semi-) governmental authority or in matters of public safety or policy. Under strict conditions of confidentiality, ZNBS may share your Personal Data with ZNBS agents and ZNBS contractors who may use it on ZNBS's behalf or in connection with the furtherance of the contractual relationship with ZNBS to enable ZNBS provide banking services to you.</p>
+
+        <h2>3. Your rights</h2>
+        <p>Subject to legal and contractual exceptions, you have the following rights to your Personal Data under the terms of applicable laws:</p>
+        <ul>
+          <li><strong>Right to be informed:</strong> To be informed about the collection and use of your Personal Data.</li>
+          <li><strong>Right to access:</strong> To request access to and obtain a copy of your Personal Data. ZNBS may be allowed by law to charge a fee for this.</li>
+          <li><strong>Right to erasure:</strong> To request ZNBS to delete your Personal Data if ZNBS no longer have a valid reason to retain and process, subject to all applicable laws.</li>
+          <li><strong>Right to rectification:</strong> To request that ZNBS correct your Personal Data. This can be done at your branch or through your relationship manager.</li>
+          <li><strong>Right to object:</strong> To object to processing of your Personal Data in certain circumstances.</li>
+          <li><strong>Right to data portability:</strong> To request a copy of your Personal Data in a machine-readable format.</li>
+          <li><strong>Right to restriction of processing:</strong> To restrict processing of your Personal Data in well-defined circumstances. If you have any concerns about how ZNBS processes your Personal Data, you can discuss this at your branch or with your Relationship Manager.</li>
+        </ul>
+        <p>The rights stated above may be exercised with reasonable frequency and without undue delay at your branch or through your Relationship Manager.</p>
+
+        <h2>4. Information ZNBS receives</h2>
+        <p>ZNBS collects certain information from and about ZNBS visitors in the following ways:</p>
+
+        <h3>4.1. Personal information</h3>
+        <p>ZNBS may collect the following personal information:</p>
+        <ul>
+          <li><strong>User information:</strong> Information provided during account creation, including name, email address, phone number, and other relevant details.</li>
+          <li><strong>Financial information:</strong> Information related to your transactions, account balances, and other financial activities within the app.</li>
+          <li><strong>Identification information:</strong> Government-issued identification details for identity verification.</li>
+        </ul>
+
+        <h3>4.2. Non-personal information</h3>
+        <p>ZNBS may collect non-personal information, including:</p>
+        <ul>
+          <li><strong>Device information:</strong> Information about your mobile device, such as device type, operating system, and unique device identifiers.</li>
+          <li><strong>Usage information:</strong> Information about how you use our app, including pages visited, features used, and interactions with the app.</li>
+        </ul>
+
+        <h3>4.3. How ZNBS uses your information</h3>
+        <p>ZNBS uses the collected information for the following purposes:</p>
+        <ul>
+          <li><strong>Account management:</strong> To create and manage user accounts, process transactions, and provide customer support.</li>
+          <li><strong>Personalization:</strong> To personalize your experience and deliver content relevant to your preferences.</li>
+          <li><strong>Security:</strong> To protect against fraud, unauthorized access, and other security risks.</li>
+          <li><strong>Analytics:</strong> To analyze user behavior and improve our app's functionality and user experience.</li>
+        </ul>
+
+        <h3>4.4. Information sharing</h3>
+        <p>We may share your information in the following circumstances:</p>
+        <ul>
+          <li><strong>Service providers:</strong> With third-party service providers that assist us in delivering our services.</li>
+          <li><strong>Legal compliance:</strong> To comply with applicable laws, regulations, or legal requests.</li>
+          <li><strong>User consent:</strong> With your consent or as otherwise disclosed at the time of data collection.</li>
+        </ul>
+
+        <h3>4.5. Security</h3>
+        <p>ZNBS employs industry-standard security measures to protect your information from unauthorized access, disclosure, alteration, and destruction. ZNBS does not disclose any information about any subscriber's usage of Digital Platforms except in specific cases, and ZNBS does not share information with any unaffiliated third parties for marketing purposes unless you expressly give ZNBS permission to do so.</p>
+
+        <h3>4.6. Your choices</h3>
+        <p>You have the following choices regarding your information:</p>
+        <ul>
+          <li><strong>Account information:</strong> You can review and update your account information within the app.</li>
+          <li><strong>Communication preferences:</strong> You can manage your communication preferences in the app settings.</li>
+        </ul>
+
+        <h2>5. Information supplied by you</h2>
+        <p>Any information submitted to ZNBS during a support issue will only be made available to ZNBS.</p>
+
+        <h2>6. Where ZNBS stores your data</h2>
+        <p>The security of your Personal Data is important to ZNBS; therefore, ZNBS will take all steps reasonably necessary to ensure that your data is treated securely and in accordance with ZNBS Data Protection and Privacy Policy, international best practices relating to Data Protection and the applicable Data Protection Laws.</p>
+        <p>All Personal Data you provide to ZNBS is stored on ZNBS secure servers. You are responsible for keeping this password confidential. ZNBS will never ask you to share any of your Passwords and you are requested not to share any password with anyone.</p>
+
+        <h2>7. Retention</h2>
+        <p>ZNBS will retain your Personal Data and Banking records for a minimum period of 10 years, as required by the Law.</p>
+
+        <h2>8. Updates to the policy statement</h2>
+        <p>It is our policy to post any changes ZNBS makes to the Data Protection and Privacy Policy on this page. You are advised to visit this site regularly to check for any amendments. Changes to this policy become effective when published and will come into effect immediately.</p>
+        <p>ZNBS may update this Privacy Policy from time to time. The latest version will also be made available within our Electronic Banking applications.</p>
+
+        <h2>9. Contact us</h2>
+        <p>If you have any queries or concerns about the processing of your Personal Data that is available with ZNBS, please discuss this with your branch or relationship manager or you may send an email to <a href="mailto:info@znbs.co.zm">info@znbs.co.zm</a>. ZNBS will address your concerns in accordance with ZNBS Data Protection and Privacy Policy, applicable law and international best practice relating to Data Protection.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-orange-line"></div>
+    <div class="footer-content">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-12 footer-brand">
+            <img src="images/logo-caption.png" alt="ZNBS" style="max-height:46px;margin-bottom:8px;">
+            <p>Trusted mortgage and savings solutions for individuals, businesses, and communities across Zambia.</p>
+            <div class="footer-social">
+              <a href="#"><i class="fa fa-facebook"></i></a>
+              <a href="#"><i class="fa fa-instagram"></i></a>
+              <a href="#"><i class="fa fa-twitter"></i></a>
+              <a href="#"><i class="fa fa-youtube-play"></i></a>
+              <a href="#"><i class="fa fa-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>About Us</h5>
+            <ul class="footer-links">
+              <li><a href="aboutus.html">History</a></li>
+              <li><a href="management.html">Our Management Team</a></li>
+              <li><a href="policies.html">Trust &amp; Compliance</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Loans</h5>
+            <ul class="footer-links">
+              <li><a href="mortgageloans.html">Home Loan</a></li>
+              <li><a href="bankingloans.html">Personal Loan</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Useful Links</h5>
+            <ul class="footer-links">
+              <li><a href="downloads.html">Downloads</a></li>
+              <li><a href="branchlocator.html">Branch Contact</a></li>
+              <li><a href="faq.html">Help &amp; FAQs</a></li>
+              <li><a href="news.html">News</a></li>
+              <li><a href="announcements.html">Announcements</a></li>
+              <li><a href="complaint.html">Complaint</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Rates &amp; Charges</h5>
+            <ul class="footer-links">
+              <li><a href="files/UPDATED_TARRIF_CHARGES_2025.pdf" target="_blank">Tariff guides</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-copyright">
+          &copy; 2026 Zambia National Building Society. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING BUTTONS ===== -->
+  <div class="znbs-float-stack znbs-float-stack--left" role="navigation" aria-label="Help">
+    <a href="faq.html" class="znbs-float-apply" aria-label="Help and FAQs">
+      <span class="znbs-float-apply-icon" aria-hidden="true"><i class="fa fa-question-circle"></i></span>
+      <span class="znbs-float-apply-label">Help</span>
+    </a>
+  </div>
+
+  <div class="znbs-float-stack znbs-float-stack--right" role="navigation" aria-label="KYC update">
+    <a href="apply.html" class="znbs-float-apply" aria-label="KYC update">
+      <span class="znbs-float-apply-icon" aria-hidden="true"><i class="fa fa-pencil-square-o"></i></span>
+      <span class="znbs-float-apply-label">KYC Update</span>
+    </a>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+﻿<svg width="400" height="400" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="400" fill="#36454f"/>
+    <circle cx="200" cy="150" r="80" fill="#ff8303" opacity="0.3"/>
+    <text x="200" y="270" font-family="Arial" font-size="24" fill="#fff" text-anchor="middle">Mildred Mutesa</text>
+    <text x="200" y="300" font-family="Arial" font-size="16" fill="#ff8303" text-anchor="middle">Managing Director</text>
+</svg>

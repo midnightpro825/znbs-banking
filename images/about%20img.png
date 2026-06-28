@@ -1,0 +1,7 @@
+﻿<svg width="600" height="400" xmlns="http://www.w3.org/2000/svg">
+    <rect width="600" height="400" fill="#f8f9fa"/>
+    <rect x="50" y="50" width="500" height="300" rx="12" fill="#36454f"/>
+    <text x="300" y="180" font-family="Arial" font-size="28" fill="#ff8303" text-anchor="middle">ZNBS</text>
+    <text x="300" y="220" font-family="Arial" font-size="18" fill="#fff" text-anchor="middle">Building Zambia's Future Since 1970</text>
+    <text x="300" y="260" font-family="Arial" font-size="14" fill="#ccc" text-anchor="middle">Trusted Mortgage &amp; Banking Solutions</text>
+</svg>

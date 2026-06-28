@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Loans</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        .dash-nav {
+            background: #36454f;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .dash-nav .logo h1 { font-size: 1.3rem; color: #fff; }
+        .dash-nav .logo h1 span { color: #ff8303; }
+        .dash-nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .dash-nav .nav-right .user-info {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+        }
+        .dash-nav .nav-right .user-info strong { color: #fff; }
+        .btn-back {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn-back:hover { background: #ff8303; transform: translateY(-2px); color: #fff; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
+        .loan-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 1.5rem;
+        }
+        .loan-card h2 { font-size: 1.3rem; font-weight: 700; color: #36454f; margin-bottom: 1.5rem; }
+        .loan-card h2 i { color: #ff8303; margin-right: 0.5rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #ff8303;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255,131,3,0.1);
+        }
+        .form-group textarea { min-height: 80px; resize: vertical; }
+        .btn-primary {
+            padding: 0.8rem 2rem;
+            background: #ff8303;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #e07000; transform: translateY(-2px); }
+        .btn-success {
+            padding: 0.8rem 2rem;
+            background: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-success:hover { background: #218838; transform: translateY(-2px); }
+        .loan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .loan-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #f0f0f0;
+        }
+        .loan-item h4 { color: #36454f; font-weight: 700; }
+        .loan-item .status {
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .loan-item .status.pending { background: #fff3cd; color: #856404; }
+        .loan-item .status.approved { background: #d4edda; color: #155724; }
+        .loan-item .status.rejected { background: #f8d7da; color: #721c24; }
+        .file-upload {
+            border: 2px dashed #e9ecef;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .file-upload:hover { border-color: #ff8303; background: #f8f9fa; }
+        .file-upload i { font-size: 2rem; color: #ff8303; }
+        .file-upload p { color: #999; font-size: 0.85rem; margin: 0.5rem 0 0; }
+        .footer {
+            background: #36454f !important;
+            color: #fff !important;
+            padding: 0;
+            margin-top: 2rem;
+        }
+        .footer-orange-line { height: 4px; background: linear-gradient(90deg, #ff8303, #ffb04d, #ff8303); width: 100%; }
+        .footer-content { padding: 20px 0 15px; }
+        .footer a { color: #ccc !important; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .footer a:hover { color: #ff8303 !important; }
+        .footer h5 {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.8rem;
+        }
+        .footer .footer-links { list-style: none; padding: 0; }
+        .footer .footer-links li { padding: 4px 0; }
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            max-width: 320px;
+            line-height: 1.6;
+            margin: 0.5rem 0 1rem;
+        }
+        .footer-social {
+            display: flex;
+            gap: 8px;
+        }
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+            color: #fff !important;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        .footer-social a:hover { background: #ff8303 !important; transform: translateY(-2px); }
+        .footer-divider { border-top: 1px solid rgba(255,255,255,0.06); margin: 0.8rem 0 0.6rem; }
+        .footer-copyright { color: rgba(255,255,255,0.35); font-size: 0.75rem; text-align: center; }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-width: 380px;
+            width: 100%;
+        }
+        .toast {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            animation: slideInRight 0.4s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            border-left: 4px solid #ff8303;
+        }
+        .toast.success { border-left-color: #28a745; }
+        .toast.error { border-left-color: #dc3545; }
+        .toast.warning { border-left-color: #ffc107; }
+        .toast.info { border-left-color: #17a2b8; }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .toast .toast-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+        .toast .toast-body { flex: 1; }
+        .toast .toast-body .toast-title { font-weight: 600; font-size: 0.9rem; color: #36454f; }
+        .toast .toast-body .toast-message { font-size: 0.82rem; color: #666; margin-top: 0.1rem; }
+        .toast .toast-close {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0 0.2rem;
+        }
+        .toast .toast-close:hover { color: #333; }
+        @media (max-width: 576px) {
+            .dash-nav { padding: 0.5rem 1rem; flex-direction: column; text-align: center; }
+            .dash-nav .nav-right { justify-content: center; }
+            .loan-card { padding: 1.2rem; }
+            .loan-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="dash-nav">
+        <div class="logo"><h1>ZNBS<span>Bank</span></h1></div>
+        <div class="nav-right">
+            <span class="user-info">Welcome, <strong id="userName">User</strong></span>
+            <a href="/dashboard.html" class="btn-back"><i class="fa fa-arrow-left"></i> Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== LOANS PAGE ===== -->
+    <div class="container">
+
+        <!-- Loan Application Form -->
+        <div class="loan-card">
+            <h2><i class="fa fa-file-text"></i> Apply for a Loan</h2>
+            <form id="loanForm" onsubmit="applyLoan(event)">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Loan Type</label>
+                            <select id="loanType" required>
+                                <option value="">Select loan type</option>
+                                <option value="Mortgage Loan">🏠 Mortgage Loan</option>
+                                <option value="Personal Loan">💰 Personal Loan</option>
+                                <option value="Auto Loan">🚗 Auto Loan</option>
+                                <option value="Education Loan">🎓 Education Loan</option>
+                                <option value="Business Loan">💼 Business Loan</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Amount (ZMW)</label>
+                            <input type="number" id="loanAmount" placeholder="Enter loan amount" min="1000" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Term (Months)</label>
+                            <select id="loanTerm" required>
+                                <option value="12">12 months</option>
+                                <option value="24">24 months</option>
+                                <option value="36">36 months</option>
+                                <option value="48">48 months</option>
+                                <option value="60">60 months</option>
+                                <option value="120">120 months</option>
+                                <option value="240">240 months</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Interest Rate</label>
+                            <input type="text" id="loanRate" value="12.5%" disabled style="background:#f8f9fa;">
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Purpose of Loan</label>
+                    <textarea id="loanPurpose" placeholder="Briefly describe why you need this loan" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Upload Supporting Documents</label>
+                    <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                        <i class="fa fa-cloud-upload"></i>
+                        <p>Click to upload documents (PDF, JPG, PNG)<br><small>Max 5MB</small></p>
+                        <input type="file" id="fileInput" style="display:none;" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                    </div>
+                    <div id="fileList" style="margin-top:0.5rem;font-size:0.85rem;color:#666;"></div>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fa fa-paper-plane"></i> Submit Application</button>
+            </form>
+        </div>
+
+        <!-- My Loans -->
+        <div class="loan-card">
+            <h2><i class="fa fa-home"></i> My Loan Applications</h2>
+            <div id="myLoans" class="loan-grid">
+                <div style="text-align:center;color:#999;padding:2rem 0;width:100%;">
+                    <i class="fa fa-inbox" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>
+                    No loan applications yet
+                </div>
+            </div>
+        </div>
+
+        <!-- Loan Calculator -->
+        <div class="loan-card">
+            <h2><i class="fa fa-calculator"></i> Loan Calculator</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Loan Amount</label>
+                        <input type="number" id="calcAmount" value="10000" oninput="calculateLoan()">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Interest Rate (%)</label>
+                        <input type="number" id="calcRate" value="12.5" oninput="calculateLoan()">
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label>Term (Months)</label>
+                        <input type="number" id="calcTerm" value="36" oninput="calculateLoan()">
+                    </div>
+                </div>
+            </div>
+            <div style="background:#f8f9fa;border-radius:10px;padding:1.5rem;text-align:center;">
+                <h4 style="color:#36454f;">Monthly Payment</h4>
+                <div style="font-size:2rem;font-weight:700;color:#ff8303;" id="monthlyPayment">K 0.00</div>
+                <p style="color:#999;font-size:0.85rem;">Total interest: <span id="totalInterest">K 0.00</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-orange-line"></div>
+        <div class="footer-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 footer-brand">
+                        <img src="images/logo-caption.png" alt="ZNBS" style="max-height:46px;margin-bottom:8px;">
+                        <p>Trusted mortgage and savings solutions for individuals, businesses, and communities across Zambia.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fa fa-facebook"></i></a>
+                            <a href="#"><i class="fa fa-instagram"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                            <a href="#"><i class="fa fa-youtube-play"></i></a>
+                            <a href="#"><i class="fa fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>About Us</h5>
+                        <ul class="footer-links">
+                            <li><a href="/aboutus.html">History</a></li>
+                            <li><a href="/management.html">Our Management Team</a></li>
+                            <li><a href="/policies.html">Trust &amp; Compliance</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Loans</h5>
+                        <ul class="footer-links">
+                            <li><a href="/mortgageloans.html">Home Loan</a></li>
+                            <li><a href="/bankingloans.html">Personal Loan</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Useful Links</h5>
+                        <ul class="footer-links">
+                            <li><a href="/downloads.html">Downloads</a></li>
+                            <li><a href="/branchlocator.html">Branch Contact</a></li>
+                            <li><a href="/faq.html">Help &amp; FAQs</a></li>
+                            <li><a href="/news.html">News</a></li>
+                            <li><a href="/announcements.html">Announcements</a></li>
+                            <li><a href="/complaint.html">Complaint</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Rates &amp; Charges</h5>
+                        <ul class="footer-links">
+                            <li><a href="files/UPDATED_TARRIF_CHARGES_2025.pdf" target="_blank">Tariff guides</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-copyright">
+                    &copy; 2026 Zambia National Building Society. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // TOAST NOTIFICATIONS
+        // ============================================================
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.innerHTML = '<div class="toast-icon">' + (icons[type] || 'ℹ️') + '</div>' +
+                '<div class="toast-body">' +
+                    '<div class="toast-title">' + title + '</div>' +
+                    '<div class="toast-message">' + message + '</div>' +
+                '</div>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(100px)';
+                    toast.style.transition = '0.3s';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        // ============================================================
+        // FILE UPLOAD HANDLER
+        // ============================================================
+        document.getElementById('fileInput').addEventListener('change', function() {
+            const fileList = document.getElementById('fileList');
+            const files = this.files;
+            if (files.length > 0) {
+                let html = '<strong>Uploaded files:</strong><ul>';
+                for (let i = 0; i < files.length; i++) {
+                    html += `<li>${files[i].name} (${(files[i].size / 1024).toFixed(1)} KB)</li>`;
+                }
+                html += '</ul>';
+                fileList.innerHTML = html;
+            } else {
+                fileList.innerHTML = '';
+            }
+        });
+
+        // ============================================================
+        // LOAN APPLICATION
+        // ============================================================
+        function applyLoan(e) {
+            e.preventDefault();
+            
+            const type = document.getElementById('loanType').value;
+            const amount = document.getElementById('loanAmount').value;
+            const term = document.getElementById('loanTerm').value;
+            const purpose = document.getElementById('loanPurpose').value;
+            const files = document.getElementById('fileInput').files;
+            
+            if (!type || !amount || !term || !purpose) {
+                showToast('error', 'Error', 'Please fill in all fields');
+                return;
+            }
+            
+            // Show loading
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Submitting...';
+            btn.disabled = true;
+            
+            // Get user from session
+            const user = JSON.parse(localStorage.getItem('znbs_user') || '{"username":"demo"}');
+            
+            const loanData = {
+                username: user.username || 'demo',
+                type: type,
+                amount: parseFloat(amount),
+                term: parseInt(term),
+                purpose: purpose,
+                documents: files.length > 0 ? 'Uploaded' : 'No documents'
+            };
+            
+            fetch('/api/apply-loan', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(loanData)
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    showToast('success', 'Loan Application', '✅ Your loan application has been submitted successfully!');
+                    document.getElementById('loanForm').reset();
+                    document.getElementById('fileList').innerHTML = '';
+                    loadMyLoans();
+                } else {
+                    showToast('error', 'Application Failed', result.message || 'Please try again');
+                }
+            })
+            .catch(err => {
+                showToast('error', 'Error', 'Network error. Please try again.');
+            })
+            .finally(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            });
+        }
+
+        // ============================================================
+        // LOAN CALCULATOR
+        // ============================================================
+        function calculateLoan() {
+            const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
+            const rate = parseFloat(document.getElementById('calcRate').value) || 0;
+            const term = parseFloat(document.getElementById('calcTerm').value) || 1;
+            
+            if (amount <= 0 || rate <= 0 || term <= 0) {
+                document.getElementById('monthlyPayment').textContent = 'K 0.00';
+                document.getElementById('totalInterest').textContent = 'K 0.00';
+                return;
+            }
+            
+            const monthlyRate = rate / 100 / 12;
+            const monthlyPayment = amount * monthlyRate * Math.pow(1 + monthlyRate, term) / (Math.pow(1 + monthlyRate, term) - 1);
+            const totalPayment = monthlyPayment * term;
+            const totalInterest = totalPayment - amount;
+            
+            document.getElementById('monthlyPayment').textContent = 'K ' + monthlyPayment.toFixed(2);
+            document.getElementById('totalInterest').textContent = 'K ' + totalInterest.toFixed(2);
+        }
+
+        // ============================================================
+        // LOAD MY LOANS
+        // ============================================================
+        function loadMyLoans() {
+            const user = JSON.parse(localStorage.getItem('znbs_user') || '{"username":"demo"}');
+            
+            fetch(`/api/loans?username=${user.username}`)
+            .then(res => res.json())
+            .then(result => {
+                if (result.success && result.data.length > 0) {
+                    const container = document.getElementById('myLoans');
+                    container.innerHTML = result.data.map(loan => `
+                        <div class="loan-item">
+                            <h4>${loan.type}</h4>
+                            <p><strong>Amount:</strong> K ${parseFloat(loan.amount).toFixed(2)}</p>
+                            <p><strong>Balance:</strong> K ${parseFloat(loan.balance).toFixed(2)}</p>
+                            <p><strong>Interest Rate:</strong> ${loan.interest_rate}%</p>
+                            <p><strong>Term:</strong> ${loan.term_months} months</p>
+                            <p><strong>Status:</strong> <span class="status ${loan.status}">${loan.status.toUpperCase()}</span></p>
+                            <p><small>Applied: ${new Date(loan.application_date).toLocaleDateString()}</small></p>
+                        </div>
+                    `).join('');
+                } else {
+                    document.getElementById('myLoans').innerHTML = `
+                        <div style="text-align:center;color:#999;padding:2rem 0;width:100%;">
+                            <i class="fa fa-inbox" style="font-size:2rem;display:block;margin-bottom:0.5rem;"></i>
+                            No loan applications yet
+                        </div>
+                    `;
+                }
+            })
+            .catch(() => {});
+        }
+
+        // ============================================================
+        // UPDATE INTEREST RATE BASED ON LOAN TYPE
+        // ============================================================
+        document.getElementById('loanType').addEventListener('change', function() {
+            const rates = {
+                'Mortgage Loan': 12.5,
+                'Personal Loan': 18.0,
+                'Auto Loan': 14.0,
+                'Education Loan': 10.0,
+                'Business Loan': 15.0
+            };
+            document.getElementById('loanRate').value = (rates[this.value] || 12.5) + '%';
+        });
+
+        // ============================================================
+        // INITIALIZE
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get user name
+            const user = JSON.parse(localStorage.getItem('znbs_user') || '{"full_name":"User"}');
+            document.getElementById('userName').textContent = user.full_name || 'User';
+            
+            // Load loans
+            loadMyLoans();
+            
+            // Calculate default loan
+            setTimeout(calculateLoan, 100);
+        });
+    </script>
+
+</body>
+</html>

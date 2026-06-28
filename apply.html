@@ -1,0 +1,1577 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#36454F">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/x-icon" href="images/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+    integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <title>ZNBS - KYC Update</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* ===== TOP NAVIGATION ===== */
+    .navbar {
+      background: #36454f !important;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    .navbar .nav-link {
+      color: rgba(255,255,255,0.92) !important;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      transition: 0.3s;
+    }
+    .navbar .nav-link:hover {
+      color: #ff8303 !important;
+      background: rgba(255,255,255,0.06);
+    }
+    .navbar .nav-link.active {
+      color: #fff !important;
+      background: #ff8303 !important;
+    }
+    .navbar .dropdown-menu {
+      background: #fff !important;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+      border: none;
+      padding: 0.5rem 0;
+    }
+    .navbar .dropdown-item {
+      color: #36454f !important;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 0.5rem 1.2rem;
+      transition: 0.3s;
+    }
+    .navbar .dropdown-item:hover {
+      background: #ff8303 !important;
+      color: #fff !important;
+    }
+    .logo-caption { max-height: 46px; width: auto; }
+    .btn-online-banking {
+      background: #ff8303 !important;
+      border: none !important;
+      color: #fff !important;
+      border-radius: 999px;
+      padding: 0.4rem 1.3rem;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .btn-online-banking:hover {
+      background: #e07000 !important;
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO BANNER ===== */
+    .apply-hero {
+      margin-top: 5rem;
+      position: relative;
+      background: linear-gradient(135deg, #2d3a42, #36454f);
+      padding: 2rem 0;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    .apply-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0%, rgba(255,131,3,0.06) 100%);
+      pointer-events: none;
+    }
+    .apply-hero h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .apply-hero h1 span { color: #ff8303; }
+    .apply-hero p {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* ===== STEPPER ===== */
+    .step-progress {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      padding: 1.2rem 1rem;
+      background: #fff;
+      border-bottom: 1px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      overflow-x: auto;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.6rem;
+      white-space: nowrap;
+    }
+    .step-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #dee2e6;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #aaa;
+      transition: 0.3s;
+      flex-shrink: 0;
+    }
+    .step-item.active .step-circle {
+      background: #ff8303;
+      border-color: #ff8303;
+      color: #fff;
+    }
+    .step-item.done .step-circle {
+      background: #36454f;
+      border-color: #36454f;
+      color: #fff;
+      font-size: 0;
+    }
+    .step-item.done .step-circle::after {
+      content: '\f00c';
+      font-family: FontAwesome;
+      font-size: 0.8rem;
+    }
+    .step-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #aaa;
+      transition: 0.3s;
+    }
+    .step-item.active .step-label { color: #ff8303; }
+    .step-item.done .step-label { color: #36454f; }
+    .step-connector {
+      width: 25px;
+      height: 2px;
+      background: #dee2e6;
+      align-self: center;
+      flex-shrink: 0;
+    }
+    .step-connector.done { background: #36454f; }
+    @media (max-width: 768px) { .step-label { display: none; } .step-connector { width: 12px; } }
+
+    /* ===== FORM ===== */
+    .apply-body {
+      background: #f8f9fa;
+      padding: 2rem 0 3rem;
+      min-height: 60vh;
+    }
+    .apply-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      padding: 2rem;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    @media (max-width: 576px) { .apply-card { padding: 1.2rem; } }
+
+    .form-step { display: none; }
+    .form-step.active { display: block; }
+    .step-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #36454f;
+      margin-bottom: 0.2rem;
+    }
+    .step-subtitle {
+      font-size: 0.9rem;
+      color: #888;
+      margin-bottom: 1.2rem;
+    }
+
+    .apply-card .form-label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 0.2rem;
+    }
+    .apply-card .form-control,
+    .apply-card .form-select {
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 0.6rem 1rem;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .apply-card .form-control:focus,
+    .apply-card .form-select:focus {
+      border-color: #ff8303;
+      box-shadow: 0 0 0 3px rgba(255,131,3,0.1);
+    }
+    .apply-card .form-control.is-invalid,
+    .apply-card .form-select.is-invalid { border-color: #dc3545; }
+    .required-star { color: #dc3545; }
+
+    /* Product Cards */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.8rem;
+    }
+    .product-card {
+      border: 2px solid #e9ecef;
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .product-card:hover { border-color: #ff8303; background: #fff8f0; }
+    .product-card.selected {
+      border-color: #ff8303;
+      background: #fff8f0;
+      box-shadow: 0 0 0 3px rgba(255,131,3,0.15);
+    }
+    .product-card input[type="radio"] { display: none; }
+    .product-card-icon { font-size: 1.8rem; color: #ff8303; margin-bottom: 0.3rem; }
+    .product-card-title { font-weight: 700; font-size: 0.85rem; color: #36454f; }
+
+    /* File Upload */
+    .file-upload-area {
+      border: 2px dashed #dee2e6;
+      border-radius: 10px;
+      padding: 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      background: #fafafa;
+    }
+    .file-upload-area:hover { border-color: #ff8303; background: #fff8f0; }
+    .file-upload-area.has-file { border-color: #28a745; background: #f0fff4; }
+    .file-upload-area i { font-size: 1.5rem; color: #ccc; margin-bottom: 0.2rem; }
+    .file-upload-area.has-file i { color: #28a745; }
+    .file-upload-area p { font-size: 0.8rem; color: #888; margin: 0; }
+    .file-upload-area .file-name { font-weight: 600; color: #36454f; }
+
+    /* Buttons */
+    .step-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.8rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #eee;
+    }
+    .btn-step {
+      padding: 0.6rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 2px solid;
+      transition: 0.2s;
+    }
+    .btn-step-back {
+      background: #fff;
+      border-color: #dee2e6;
+      color: #555;
+    }
+    .btn-step-back:hover { border-color: #36454f; color: #36454f; }
+    .btn-step-next {
+      background: #ff8303;
+      border-color: #ff8303;
+      color: #fff;
+    }
+    .btn-step-next:hover { background: #e07000; border-color: #e07000; }
+    .btn-step-submit {
+      background: #ff8303;
+      border-color: #ff8303;
+      color: #fff;
+    }
+    .btn-step-submit:hover { background: #e07000; border-color: #e07000; }
+
+    /* Review */
+    .review-section { margin-bottom: 1.2rem; }
+    .review-section h6 {
+      font-weight: 700;
+      color: #ff8303;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    .review-row {
+      display: flex;
+      padding: 0.3rem 0;
+      font-size: 0.88rem;
+    }
+    .review-label { flex: 0 0 40%; color: #888; }
+    .review-value { flex: 1; color: #36454f; font-weight: 600; }
+
+    /* Confirmation */
+    .confirmation-box { text-align: center; padding: 2rem 1rem; }
+    .confirmation-icon {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: #f0fff4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .confirmation-icon i { font-size: 2.2rem; color: #28a745; }
+    .confirmation-ref {
+      font-family: 'Courier New', monospace;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #36454f;
+      background: #f0f0f0;
+      padding: 0.4rem 1.2rem;
+      border-radius: 8px;
+      display: inline-block;
+      letter-spacing: 1px;
+    }
+
+    /* OTP Modal */
+    .otp-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 10000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .otp-backdrop.active { display: flex; }
+    .otp-modal {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.8rem;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+      animation: otpSlideIn 0.3s ease;
+    }
+    @keyframes otpSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .otp-modal-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #fff8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.8rem;
+    }
+    .otp-modal-icon i { font-size: 1.6rem; color: #ff8303; }
+    .otp-modal h3 { font-size: 1.1rem; font-weight: 700; color: #36454f; }
+    .otp-modal p { font-size: 0.85rem; color: #888; margin-bottom: 1rem; }
+    .otp-inputs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 0.8rem;
+    }
+    .otp-inputs input {
+      width: 42px;
+      height: 48px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.2s;
+      color: #36454f;
+    }
+    .otp-inputs input:focus {
+      border-color: #ff8303;
+      box-shadow: 0 0 0 3px rgba(255,131,3,0.1);
+    }
+    .otp-inputs input.otp-error { border-color: #dc3545; }
+    .otp-msg { font-size: 0.8rem; min-height: 1.2rem; margin-bottom: 0.5rem; }
+    .otp-msg.error { color: #dc3545; }
+    .otp-msg.success { color: #28a745; }
+    .otp-timer { font-size: 0.8rem; color: #888; margin-bottom: 0.8rem; }
+    .otp-timer span { font-weight: 700; color: #ff8303; }
+    .otp-resend {
+      background: none;
+      border: none;
+      color: #ff8303;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .otp-resend:disabled { color: #ccc; cursor: not-allowed; text-decoration: none; }
+    .otp-btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 0.8rem;
+    }
+    .otp-btn-row button {
+      flex: 1;
+      padding: 0.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      border: 2px solid;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .otp-btn-cancel {
+      background: #fff;
+      border-color: #dee2e6;
+      color: #555;
+    }
+    .otp-btn-cancel:hover { border-color: #36454f; color: #36454f; }
+    .otp-btn-verify {
+      background: #ff8303;
+      border-color: #ff8303;
+      color: #fff;
+    }
+    .otp-btn-verify:hover { background: #e07000; border-color: #e07000; }
+    .otp-btn-verify:disabled { background: #ccc; border-color: #ccc; cursor: not-allowed; }
+
+    .submit-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.85);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .submit-overlay.active { display: flex; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #36454f !important;
+      color: #fff !important;
+      padding: 0;
+    }
+    .footer-orange-line {
+      height: 4px;
+      background: linear-gradient(90deg, #ff8303, #ffb04d, #ff8303);
+      width: 100%;
+    }
+    .footer-content { padding: 30px 0 15px; }
+    .footer a {
+      color: #ccc !important;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    .footer a:hover { color: #ff8303 !important; }
+    .footer h5 {
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.8rem;
+    }
+    .footer .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    .footer .footer-links li { padding: 4px 0; }
+    .footer-brand p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      max-width: 320px;
+      line-height: 1.6;
+      margin: 0.5rem 0 1rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 8px;
+    }
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      color: #fff !important;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+    .footer-social a:hover {
+      background: #ff8303 !important;
+      transform: translateY(-2px);
+    }
+    .footer-divider {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin: 1rem 0 0.8rem;
+    }
+    .footer-copyright {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .znbs-float-stack {
+      position: fixed;
+      z-index: 1030;
+      bottom: max(1.5rem, env(safe-area-inset-bottom, 0px) + 0.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      pointer-events: none;
+    }
+    .znbs-float-stack--left {
+      right: auto;
+      left: max(1.5rem, env(safe-area-inset-left, 0px) + 0.5rem);
+      align-items: flex-start;
+    }
+    .znbs-float-stack--right {
+      left: auto;
+      right: max(1.5rem, env(safe-area-inset-right, 0px) + 0.5rem);
+      align-items: flex-end;
+    }
+    .znbs-float-stack > a { pointer-events: auto; }
+    .znbs-float-apply {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem 0.5rem 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff !important;
+      text-decoration: none !important;
+      background: linear-gradient(145deg, #ff8f1a, #ff8303, #f07800);
+      border-radius: 999px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: 0.3s;
+      line-height: 1.2;
+    }
+    .znbs-float-apply:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.26);
+    }
+    .znbs-float-apply-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      color: #ff8303;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 768px) {
+      .apply-hero h1 { font-size: 1.8rem; }
+      .apply-hero p { font-size: 0.95rem; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 576px) {
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .otp-inputs input { width: 36px; height: 42px; font-size: 1rem; }
+      .znbs-float-apply { font-size: 0.75rem; padding: 0.4rem 0.7rem 0.4rem 0.4rem; }
+      .znbs-float-apply-icon { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <div class="container-fluid my-1">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index-full.html">
+          <div class="group-1 group">
+            <img class="logo-caption" src="images/logo-caption.png" alt="ZNBS">
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index-full.html">Home</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">About Us</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="aboutus.html">About Us</a></li>
+                <li><a class="dropdown-item" href="management.html">Senior Management</a></li>
+                <li><a class="dropdown-item" href="boardteam.html">Board of Directors</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+            <li class="nav-item"><a class="nav-link" href="announcements.html">Announcements</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Banking & Mortgages</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="savingsaccounts.html">Types of Accounts <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="savingsaccounts.html">Savings Accounts</a></li>
+                    <li><a class="dropdown-item" href="investimentaccounts.html">Investment Accounts</a></li>
+                    <li><a class="dropdown-item" href="businessaccounts.html">Business Accounts</a></li>
+                  </ul>
+                </li>
+                <li><a class="dropdown-item" href="#">Digital Banking <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="mobilebanking.html">Mobile Banking</a></li>
+                    <li><a class="dropdown-item" href="internetbanking.html">Internet Banking</a></li>
+                    <li><a class="dropdown-item" href="agencybanking.html">Agency Banking</a></li>
+                  </ul>
+                </li>
+                <li><a class="dropdown-item" href="bankingloans.html">Banking Loans</a></li>
+                <li><a class="dropdown-item" href="mortgageloans.html">Mortgages <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="mortgageloans.html">Mortgage Loan</a></li>
+                    <li><a class="dropdown-item" href="mortgagerequirements.html">Mortgage Requirements</a></li>
+                    <li><a class="dropdown-item" href="diasporamortgage.html">Diaspora Mortgage</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" target="_blank" href="https://property.znbs.co.zm/">Properties & Estates</a></li>
+            <li class="nav-item"><a class="nav-link" href="downloads.html">Downloads</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="contactus.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Contact Us</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="branchlocator.html">Branch Contact</a></li>
+                <li><a class="dropdown-item" href="faq.html">Help & FAQs</a></li>
+                <li><a class="dropdown-item" href="policies.html">Trust & Compliance</a></li>
+                <li><a class="dropdown-item" href="contactus.html">Contact Us</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="znbs-login.html"><button type="button" class="btn-online-banking mx-3 text-center">Online Banking</button></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="apply-hero">
+    <div class="container">
+      <h1><span>KYC</span> Update</h1>
+      <p>Update your Know Your Customer (KYC) details so we can keep your records accurate and compliant — step by step, in one secure form.</p>
+    </div>
+  </section>
+
+  <!-- ===== STEPPER ===== -->
+  <div class="step-progress" id="stepProgress">
+    <div class="step-item active" data-step="1">
+      <div class="step-circle">1</div>
+      <div class="step-label">Personal</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" data-step="2">
+      <div class="step-circle">2</div>
+      <div class="step-label">Contact</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" data-step="3">
+      <div class="step-circle">3</div>
+      <div class="step-label">Identity</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" data-step="4">
+      <div class="step-circle">4</div>
+      <div class="step-label">Applying</div>
+    </div>
+    <div class="step-connector"></div>
+    <div class="step-item" data-step="5">
+      <div class="step-circle">5</div>
+      <div class="step-label">Review</div>
+    </div>
+  </div>
+
+  <!-- ===== FORM ===== -->
+  <section class="apply-body">
+    <div class="container">
+      <div class="apply-card">
+        <form id="applyForm" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="csrf_token" id="csrfToken" value="">
+
+          <!-- STEP 1: Personal Details -->
+          <div class="form-step active" data-step="1">
+            <div class="step-title">Personal Details</div>
+            <div class="step-subtitle">Tell us about yourself.</div>
+            <div class="row g-3">
+              <div class="col-md-12">
+                <label class="form-label">Full Name <span class="required-star">*</span></label>
+                <input type="text" name="full_name" class="form-control" placeholder="Enter your full name" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Date of Birth <span class="required-star">*</span></label>
+                <input type="date" name="date_of_birth" class="form-control" required max="2026-06-20">
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Gender <span class="required-star">*</span></label>
+                <select name="gender" class="form-select" required>
+                  <option value="">Select</option>
+                  <option>Male</option><option>Female</option><option>Other</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label">Nationality <span class="required-star">*</span></label>
+                <input type="text" name="nationality" class="form-control" value="Zambian" required>
+              </div>
+            </div>
+            <div class="step-nav">
+              <div></div>
+              <button type="button" class="btn-step btn-step-next" onclick="nextStep()">Continue <i class="fa fa-arrow-right ms-1"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 2: Contact Information -->
+          <div class="form-step" data-step="2">
+            <div class="step-title">Contact Information</div>
+            <div class="step-subtitle">How can we reach you?</div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">Mobile Number <span class="required-star">*</span></label>
+                <input type="tel" name="mobile_number" class="form-control" placeholder="+260..." required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Email Address <span class="required-star">*</span></label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="col-md-12">
+                <label class="form-label">Residential Address <span class="required-star">*</span></label>
+                <textarea name="residential_address" class="form-control" rows="2" placeholder="Full residential address" required></textarea>
+              </div>
+            </div>
+            <div class="step-nav">
+              <button type="button" class="btn-step btn-step-back" onclick="prevStep()"><i class="fa fa-arrow-left me-1"></i> Back</button>
+              <button type="button" class="btn-step btn-step-next" onclick="nextStep()">Continue <i class="fa fa-arrow-right ms-1"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Identity Verification -->
+          <div class="form-step" data-step="3">
+            <div class="step-title">Identity Verification</div>
+            <div class="step-subtitle">Select your ID type, enter the number, and upload a copy.</div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">ID Type <span class="required-star">*</span></label>
+                <div class="d-flex gap-3 mt-1">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="id_type" id="idNrc" value="NRC" required>
+                    <label class="form-check-label" for="idNrc">NRC</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="id_type" id="idPassport" value="Passport">
+                    <label class="form-check-label" for="idPassport">Passport</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="id_type" id="idLicense" value="Driver's License">
+                    <label class="form-check-label" for="idLicense">Driver's License</label>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">ID Number <span class="required-star">*</span></label>
+                <input type="text" name="id_number" class="form-control" placeholder="Enter your ID number" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Upload ID Proof <span class="required-star">*</span></label>
+                <div class="file-upload-area" onclick="this.querySelector('input').click()">
+                  <input type="file" name="doc_nrc" accept=".jpg,.jpeg,.png,.pdf" style="display:none;" onchange="handleFile(this)">
+                  <i class="fa fa-cloud-upload"></i>
+                  <p>Click to upload a copy of your selected ID</p>
+                </div>
+                <div class="field-hint" style="font-size:0.78rem;color:#999;margin-top:0.2rem;">JPG, PNG, or PDF — max 5MB</div>
+              </div>
+            </div>
+            <hr style="margin:1.5rem 0;border-color:#eee;">
+            <div class="step-title" style="font-size:1.1rem;">Photograph</div>
+            <div class="step-subtitle">Upload a recent passport-size photo of yourself.</div>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Passport-size Photograph <span class="required-star">*</span></label>
+                <div class="file-upload-area" onclick="this.querySelector('input').click()">
+                  <input type="file" name="doc_photo" accept=".jpg,.jpeg,.png" style="display:none;" onchange="handleFile(this)">
+                  <i class="fa fa-cloud-upload"></i>
+                  <p>Click to upload your passport-size photo</p>
+                </div>
+                <div class="field-hint" style="font-size:0.78rem;color:#999;margin-top:0.2rem;">JPG or PNG — max 5MB</div>
+              </div>
+            </div>
+            <div id="docError" class="text-danger mt-2" style="display:none;font-size:0.85rem;">Please upload both your ID proof and photograph.</div>
+            <div class="step-nav">
+              <button type="button" class="btn-step btn-step-back" onclick="prevStep()"><i class="fa fa-arrow-left me-1"></i> Back</button>
+              <button type="button" class="btn-step btn-step-next" onclick="nextStep()">Continue <i class="fa fa-arrow-right ms-1"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 4: Applying For -->
+          <div class="form-step" data-step="4">
+            <div class="step-title">Applying For</div>
+            <div class="step-subtitle">Select the account type or service you're interested in.</div>
+            <div class="product-grid">
+              <label class="product-card">
+                <input type="radio" name="account_type" value="Savings">
+                <div class="product-card-icon"><i class="fa fa-university"></i></div>
+                <div class="product-card-title">Savings Account</div>
+              </label>
+              <label class="product-card">
+                <input type="radio" name="account_type" value="Investment">
+                <div class="product-card-icon"><i class="fa fa-line-chart"></i></div>
+                <div class="product-card-title">Investment Account</div>
+              </label>
+              <label class="product-card">
+                <input type="radio" name="account_type" value="Business">
+                <div class="product-card-icon"><i class="fa fa-briefcase"></i></div>
+                <div class="product-card-title">Business Account</div>
+              </label>
+              <label class="product-card">
+                <input type="radio" name="account_type" value="Loan">
+                <div class="product-card-icon"><i class="fa fa-money"></i></div>
+                <div class="product-card-title">Loan</div>
+              </label>
+            </div>
+            <div id="productError" class="text-danger mt-2" style="display:none;font-size:0.85rem;">Please select what you're applying for.</div>
+
+            <!-- Sub-type for Savings -->
+            <div id="savingsSubtype" class="mt-3" style="display:none;">
+              <label class="form-label">Account Type <span class="required-star">*</span></label>
+              <select name="product_subtype" id="savingsSelect" class="form-select">
+                <option value="">Select Account Type</option>
+                <option value="Salary Account">Salary Account</option>
+                <option value="Stop Order Account">Stop Order Account</option>
+                <option value="Student Account">Student Account</option>
+                <option value="Pensioners Account">Pensioners Account</option>
+                <option value="Personal Account">Personal Account</option>
+              </select>
+            </div>
+
+            <!-- Sub-type for Investment -->
+            <div id="investmentSubtype" class="mt-3" style="display:none;">
+              <label class="form-label">Investment Type <span class="required-star">*</span></label>
+              <select name="product_subtype_inv" id="investmentSelect" class="form-select">
+                <option value="">Select Investment Type</option>
+                <option value="Fixed Deposit Account">Fixed Deposit Account</option>
+                <option value="Flexi Fixed Deposit">Flexi Fixed Deposit</option>
+              </select>
+            </div>
+
+            <div id="subtypeError" class="text-danger mt-2" style="display:none;font-size:0.85rem;">Please select the specific account/investment type.</div>
+            <div class="step-nav">
+              <button type="button" class="btn-step btn-step-back" onclick="prevStep()"><i class="fa fa-arrow-left me-1"></i> Back</button>
+              <button type="button" class="btn-step btn-step-next" onclick="nextStep()">Continue <i class="fa fa-arrow-right ms-1"></i></button>
+            </div>
+          </div>
+
+          <!-- STEP 5: Review & Declaration -->
+          <div class="form-step" data-step="5">
+            <div class="step-title">Review & Declaration</div>
+            <div class="step-subtitle">Please review your information before submitting.</div>
+            <div id="reviewContent"></div>
+            <div class="row g-3 mt-2">
+              <div class="col-12">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="confirmAccurate" required>
+                  <label class="form-check-label" for="confirmAccurate" style="font-size:0.85rem;">I confirm that all information provided is accurate and valid.</label>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" id="confirmTerms" required>
+                  <label class="form-check-label" for="confirmTerms" style="font-size:0.85rem;">I agree to the bank's <a href="policies.html" target="_blank" style="color:#ff8303;">Terms & Conditions</a>.</label>
+                </div>
+              </div>
+            </div>
+            <div id="termsError" class="text-danger mt-2" style="display:none;font-size:0.85rem;">Please confirm both checkboxes to submit.</div>
+            <div class="step-nav">
+              <button type="button" class="btn-step btn-step-back" onclick="prevStep()"><i class="fa fa-arrow-left me-1"></i> Back</button>
+              <button type="button" class="btn-step btn-step-submit" onclick="submitApplication()"><i class="fa fa-shield me-1"></i> Verify & Submit</button>
+            </div>
+          </div>
+
+          <!-- Confirmation -->
+          <div class="form-step" data-step="6">
+            <div class="confirmation-box">
+              <div class="confirmation-icon"><i class="fa fa-check-circle"></i></div>
+              <h3 style="font-weight:800;color:#36454f;margin-bottom:0.5rem;">Application Submitted!</h3>
+              <p style="color:#888;margin-bottom:1.2rem;">Your application has been received. A confirmation email has been sent to your email address.</p>
+              <div style="margin-bottom:0.8rem;">Your Reference Number:</div>
+              <div class="confirmation-ref" id="confirmRef">ZNBS-00000000-0000</div>
+              <p style="color:#888;font-size:0.85rem;margin-top:1.2rem;">Please save this reference number for future follow-ups.<br>Our team will review your application and contact you within 2-4 business days.</p>
+              <a href="index-full.html" class="btn-step btn-step-next" style="display:inline-block;margin-top:1rem;text-decoration:none;">Back to Home</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading overlay -->
+  <div class="submit-overlay" id="submitOverlay">
+    <div class="spinner-border text-secondary mb-3" style="width:3rem;height:3rem;" role="status"></div>
+    <div style="font-weight:600;color:#36454f;" id="overlayText">Submitting your application...</div>
+  </div>
+
+  <!-- OTP Modal -->
+  <div class="otp-backdrop" id="otpBackdrop">
+    <div class="otp-modal">
+      <div class="otp-modal-icon"><i class="fa fa-envelope-o"></i></div>
+      <h3>Verify Your Email</h3>
+      <p>We've sent a 6-digit code to<br><strong id="otpEmailDisplay"></strong></p>
+      <div class="otp-inputs" id="otpInputs">
+        <input type="text" maxlength="1" inputmode="numeric" autocomplete="one-time-code">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+        <input type="text" maxlength="1" inputmode="numeric">
+      </div>
+      <div class="otp-msg" id="otpMsg"></div>
+      <div class="otp-timer" id="otpTimer">Code expires in <span id="otpCountdown">10:00</span></div>
+      <button type="button" class="otp-resend" id="otpResendBtn" disabled onclick="resendOtp()">Resend Code</button>
+      <div class="otp-btn-row">
+        <button type="button" class="otp-btn-cancel" onclick="closeOtpModal()">Cancel</button>
+        <button type="button" class="otp-btn-verify" id="otpVerifyBtn" onclick="verifyOtp()" disabled>Verify & Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-orange-line"></div>
+    <div class="footer-content">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-12 footer-brand">
+            <img src="images/logo-caption.png" alt="ZNBS" style="max-height:46px;margin-bottom:8px;">
+            <p>Trusted mortgage and savings solutions for individuals, businesses, and communities across Zambia.</p>
+            <div class="footer-social">
+              <a href="#"><i class="fa fa-facebook"></i></a>
+              <a href="#"><i class="fa fa-instagram"></i></a>
+              <a href="#"><i class="fa fa-twitter"></i></a>
+              <a href="#"><i class="fa fa-youtube-play"></i></a>
+              <a href="#"><i class="fa fa-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>About Us</h5>
+            <ul class="footer-links">
+              <li><a href="aboutus.html">History</a></li>
+              <li><a href="management.html">Our Management Team</a></li>
+              <li><a href="policies.html">Trust &amp; Compliance</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Loans</h5>
+            <ul class="footer-links">
+              <li><a href="mortgageloans.html">Home Loan</a></li>
+              <li><a href="bankingloans.html">Personal Loan</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Useful Links</h5>
+            <ul class="footer-links">
+              <li><a href="downloads.html">Downloads</a></li>
+              <li><a href="branchlocator.html">Branch Contact</a></li>
+              <li><a href="faq.html">Help &amp; FAQs</a></li>
+              <li><a href="news.html">News</a></li>
+              <li><a href="announcements.html">Announcements</a></li>
+              <li><a href="complaint.html">Complaint</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Rates &amp; Charges</h5>
+            <ul class="footer-links">
+              <li><a href="files/UPDATED_TARRIF_CHARGES_2025.pdf" target="_blank">Tariff guides</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-copyright">
+          &copy; 2026 Zambia National Building Society. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING BUTTONS ===== -->
+  <div class="znbs-float-stack znbs-float-stack--left" role="navigation" aria-label="Help">
+    <a href="faq.html" class="znbs-float-apply" aria-label="Help and FAQs">
+      <span class="znbs-float-apply-icon" aria-hidden="true"><i class="fa fa-question-circle"></i></span>
+      <span class="znbs-float-apply-label">Help</span>
+    </a>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+
+  <script>
+    // ===== APPLICATION FORM SCRIPT =====
+    (function() {
+      let currentStep = 1;
+      const totalSteps = 5;
+
+      const productLabels = {
+        Savings: 'Savings Account',
+        Investment: 'Investment Account',
+        Business: 'Business Account',
+        Loan: 'Loan'
+      };
+
+      // Auto-select product from URL param
+      const urlParams = new URLSearchParams(window.location.search);
+      const preselect = urlParams.get('product');
+      if (preselect) {
+        const radio = document.querySelector('input[name="account_type"][value="' + preselect + '"]');
+        if (radio) {
+          radio.checked = true;
+          radio.closest('.product-card').classList.add('selected');
+          toggleSubtype(preselect);
+        }
+      }
+
+      // Product card selection
+      document.querySelectorAll('.product-card').forEach(function(card) {
+        card.addEventListener('click', function() {
+          document.querySelectorAll('.product-card').forEach(function(c) { c.classList.remove('selected'); });
+          this.classList.add('selected');
+          document.getElementById('productError').style.display = 'none';
+          document.getElementById('subtypeError').style.display = 'none';
+          const v = this.querySelector('input[name="account_type"]').value;
+          toggleSubtype(v);
+        });
+      });
+
+      function toggleSubtype(product) {
+        document.getElementById('savingsSubtype').style.display = product === 'Savings' ? 'block' : 'none';
+        document.getElementById('investmentSubtype').style.display = product === 'Investment' ? 'block' : 'none';
+        if (product !== 'Savings') document.getElementById('savingsSelect').value = '';
+        if (product !== 'Investment') document.getElementById('investmentSelect').value = '';
+      }
+
+      function getProduct() {
+        const r = document.querySelector('input[name="account_type"]:checked');
+        return r ? r.value : '';
+      }
+
+      function getSubtype() {
+        const p = getProduct();
+        if (p === 'Savings') return document.getElementById('savingsSelect').value;
+        if (p === 'Investment') return document.getElementById('investmentSelect').value;
+        return '';
+      }
+
+      function validateStep(step) {
+        const stepEl = document.querySelector('.form-step[data-step="' + step + '"]');
+        if (!stepEl) return true;
+
+        if (step === 3) {
+          let valid = true;
+          const idType = document.querySelector('input[name="id_type"]:checked');
+          if (!idType) {
+            document.querySelectorAll('input[name="id_type"]').forEach(function(r) { r.classList.add('is-invalid'); });
+            valid = false;
+          }
+          const idNum = stepEl.querySelector('input[name="id_number"]');
+          idNum.classList.remove('is-invalid');
+          if (!idNum.value.trim()) { idNum.classList.add('is-invalid'); valid = false; }
+
+          const docId = stepEl.querySelector('input[name="doc_nrc"]');
+          const docPhoto = stepEl.querySelector('input[name="doc_photo"]');
+          if (!docId.files.length || !docPhoto.files.length) {
+            document.getElementById('docError').style.display = 'block';
+            valid = false;
+          } else {
+            document.getElementById('docError').style.display = 'none';
+          }
+
+          const allFiles = stepEl.querySelectorAll('input[type="file"]');
+          for (let i = 0; i < allFiles.length; i++) {
+            if (allFiles[i].files.length > 0 && allFiles[i].files[0].size > 5 * 1024 * 1024) {
+              alert('File "' + allFiles[i].files[0].name + '" exceeds 5MB limit.');
+              return false;
+            }
+          }
+          return valid;
+        }
+
+        if (step === 4) {
+          if (!getProduct()) {
+            document.getElementById('productError').style.display = 'block';
+            return false;
+          }
+          const p = getProduct();
+          if ((p === 'Savings' || p === 'Investment') && !getSubtype()) {
+            document.getElementById('subtypeError').style.display = 'block';
+            return false;
+          }
+          return true;
+        }
+
+        if (step === 5) {
+          if (!document.getElementById('confirmAccurate').checked || !document.getElementById('confirmTerms').checked) {
+            document.getElementById('termsError').style.display = 'block';
+            return false;
+          }
+          document.getElementById('termsError').style.display = 'none';
+          return true;
+        }
+
+        const required = stepEl.querySelectorAll('[required]');
+        let valid = true;
+        required.forEach(function(el) {
+          if (el.offsetParent === null) return;
+          el.classList.remove('is-invalid');
+          if (!el.value.trim()) { el.classList.add('is-invalid'); valid = false; }
+          if (el.type === 'email' && el.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value)) {
+            el.classList.add('is-invalid');
+            valid = false;
+          }
+        });
+        if (step === 1) {
+          const dobEl = stepEl.querySelector('[name="date_of_birth"]');
+          if (dobEl && dobEl.value) {
+            const dobDay = new Date(dobEl.value + 'T12:00:00');
+            const startToday = new Date();
+            startToday.setHours(0, 0, 0, 0);
+            if (dobDay >= startToday) {
+              dobEl.classList.add('is-invalid');
+              valid = false;
+            }
+          }
+        }
+        return valid;
+      }
+
+      function updateStepper() {
+        document.querySelectorAll('.step-item').forEach(function(el) {
+          const s = parseInt(el.getAttribute('data-step'));
+          el.classList.remove('active', 'done');
+          if (s === currentStep) el.classList.add('active');
+          else if (s < currentStep) el.classList.add('done');
+        });
+        document.querySelectorAll('.step-connector').forEach(function(el, i) {
+          el.classList.toggle('done', i < currentStep - 1);
+        });
+      }
+
+      function showStep(step) {
+        document.querySelectorAll('.form-step').forEach(function(el) { el.classList.remove('active'); });
+        const target = document.querySelector('.form-step[data-step="' + step + '"]');
+        if (target) target.classList.add('active');
+        currentStep = step;
+        updateStepper();
+        if (step === 5) buildReview();
+        window.scrollTo({ top: 300, behavior: 'smooth' });
+      }
+
+      window.nextStep = function() {
+        if (!validateStep(currentStep)) return;
+        if (currentStep < totalSteps) showStep(currentStep + 1);
+      };
+
+      window.prevStep = function() {
+        if (currentStep > 1) showStep(currentStep - 1);
+      };
+
+      function val(name) {
+        const el = document.querySelector('[name="' + name + '"]');
+        return el ? el.value.trim() : '';
+      }
+
+      function buildReview() {
+        const product = getProduct();
+        const subtype = getSubtype();
+        let html = '';
+
+        html += '<div class="review-section"><h6>Personal Details</h6>';
+        html += rv('Full Name', val('full_name'));
+        html += rv('Date of Birth', val('date_of_birth'));
+        html += rv('Gender', val('gender'));
+        html += rv('Nationality', val('nationality'));
+        html += '</div>';
+
+        html += '<div class="review-section"><h6>Contact Information</h6>';
+        html += rv('Mobile Number', val('mobile_number'));
+        html += rv('Email', val('email'));
+        html += rv('Residential Address', val('residential_address'));
+        html += '</div>';
+
+        html += '<div class="review-section"><h6>Identity Verification</h6>';
+        const idType = document.querySelector('input[name="id_type"]:checked');
+        html += rv('ID Type', idType ? idType.value : '-');
+        html += rv('ID Number', val('id_number'));
+        const docId = document.querySelector('input[name="doc_nrc"]');
+        html += rvFile('ID Proof', docId && docId.files.length ? docId.files[0] : null);
+        const docPhoto = document.querySelector('input[name="doc_photo"]');
+        html += rvFile('Photograph', docPhoto && docPhoto.files.length ? docPhoto.files[0] : null);
+        html += '</div>';
+
+        html += '<div class="review-section"><h6>Applying For</h6>';
+        let label = productLabels[product] || product;
+        if (subtype) label += ' — ' + subtype;
+        html += rv('Account Type', label);
+        html += '</div>';
+
+        document.getElementById('reviewContent').innerHTML = html;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function escapeAttr(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+      }
+      function rvFile(label, file) {
+        if (!file || !file.name) return rv(label, '-');
+        const name = file.name;
+        const inner = '<i class="fa fa-check-circle review-file-icon" style="color:#28a745;"></i><span class="review-filename" title="' + escapeAttr(name) + '">' + escapeHtml(name) + '</span>';
+        return '<div class="review-row"><div class="review-label">' + label + '</div><div class="review-value review-value--file">' + inner + '</div></div>';
+      }
+      function rv(label, value) {
+        return '<div class="review-row"><div class="review-label">' + label + '</div><div class="review-value">' + (value || '-') + '</div></div>';
+      }
+
+      // OTP STATE
+      let otpVerified = false;
+      let otpTimerInterval = null;
+      let resendCooldownInterval = null;
+
+      window.submitApplication = function() {
+        if (!validateStep(5)) return;
+        if (otpVerified) {
+          doFinalSubmit();
+          return;
+        }
+        sendOtpAndShowModal();
+      };
+
+      function sendOtpAndShowModal() {
+        const emailVal = val('email');
+        if (!emailVal) { alert('Email address is missing.'); return; }
+
+        const overlay = document.getElementById('submitOverlay');
+        document.getElementById('overlayText').textContent = 'Sending verification code...';
+        overlay.classList.add('active');
+
+        const fd = new FormData();
+        fd.append('email', emailVal);
+
+        fetch('api/send-otp.json', { method: 'POST', body: fd })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            overlay.classList.remove('active');
+            if (data.success) {
+              openOtpModal(emailVal, data.expiry_mins || 10);
+            } else {
+              alert(data.error || 'Failed to send OTP.');
+            }
+          })
+          .catch(function() {
+            overlay.classList.remove('active');
+            alert('Network error. Please check your connection and try again.');
+          });
+      }
+
+      function openOtpModal(email, expiryMins) {
+        document.getElementById('otpEmailDisplay').textContent = email;
+        document.getElementById('otpMsg').textContent = '';
+        document.getElementById('otpMsg').className = 'otp-msg';
+        document.getElementById('otpVerifyBtn').disabled = true;
+        document.getElementById('otpBackdrop').classList.add('active');
+
+        const inputs = document.querySelectorAll('#otpInputs input');
+        inputs.forEach(function(inp) { inp.value = ''; inp.classList.remove('otp-error'); });
+        inputs[0].focus();
+
+        startOtpTimer(expiryMins * 60);
+        startResendCooldown(60);
+      }
+
+      window.closeOtpModal = function() {
+        document.getElementById('otpBackdrop').classList.remove('active');
+        clearInterval(otpTimerInterval);
+        clearInterval(resendCooldownInterval);
+      };
+
+      function startOtpTimer(seconds) {
+        clearInterval(otpTimerInterval);
+        let remaining = seconds;
+        const el = document.getElementById('otpCountdown');
+        const timerDiv = document.getElementById('otpTimer');
+        timerDiv.style.display = '';
+
+        function tick() {
+          const m = Math.floor(remaining / 60);
+          const s = remaining % 60;
+          el.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+          if (remaining <= 0) {
+            clearInterval(otpTimerInterval);
+            timerDiv.style.display = 'none';
+            setOtpMsg('Code expired. Please resend.', 'error');
+          }
+          remaining--;
+        }
+        tick();
+        otpTimerInterval = setInterval(tick, 1000);
+      }
+
+      function startResendCooldown(seconds) {
+        clearInterval(resendCooldownInterval);
+        const btn = document.getElementById('otpResendBtn');
+        let remaining = seconds;
+        btn.disabled = true;
+
+        function tick() {
+          if (remaining <= 0) {
+            clearInterval(resendCooldownInterval);
+            btn.disabled = false;
+            btn.textContent = 'Resend Code';
+            return;
+          }
+          btn.textContent = 'Resend in ' + remaining + 's';
+          remaining--;
+        }
+        tick();
+        resendCooldownInterval = setInterval(tick, 1000);
+      }
+
+      function setOtpMsg(text, type) {
+        const el = document.getElementById('otpMsg');
+        el.textContent = text;
+        el.className = 'otp-msg ' + (type || '');
+      }
+
+      window.resendOtp = function() {
+        const email = val('email');
+        document.getElementById('otpResendBtn').disabled = true;
+        setOtpMsg('Sending new code...', '');
+
+        const fd = new FormData();
+        fd.append('email', email);
+
+        fetch('api/send-otp.json', { method: 'POST', body: fd })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            if (data.success) {
+              setOtpMsg('New code sent!', 'success');
+              const inputs = document.querySelectorAll('#otpInputs input');
+              inputs.forEach(function(inp) { inp.value = ''; inp.classList.remove('otp-error'); });
+              inputs[0].focus();
+              document.getElementById('otpVerifyBtn').disabled = true;
+              startOtpTimer((data.expiry_mins || 10) * 60);
+              startResendCooldown(60);
+            } else {
+              setOtpMsg(data.error || 'Failed to resend.', 'error');
+              if (data.wait) startResendCooldown(data.wait);
+            }
+          })
+          .catch(function() { setOtpMsg('Network error.', 'error'); });
+      };
+
+      window.verifyOtp = function() {
+        const inputs = document.querySelectorAll('#otpInputs input');
+        let code = '';
+        inputs.forEach(function(inp) { code += inp.value; });
+
+        if (code.length < 6) {
+          setOtpMsg('Please enter all 6 digits.', 'error');
+          inputs.forEach(function(inp) { if (!inp.value) inp.classList.add('otp-error'); });
+          return;
+        }
+
+        document.getElementById('otpVerifyBtn').disabled = true;
+        setOtpMsg('Verifying...', '');
+
+        const fd = new FormData();
+        fd.append('email', val('email'));
+        fd.append('otp', code);
+
+        fetch('api/verify-otp.json', { method: 'POST', body: fd })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            if (data.success) {
+              setOtpMsg('Email verified!', 'success');
+              otpVerified = true;
+              setTimeout(function() {
+                closeOtpModal();
+                doFinalSubmit();
+              }, 800);
+            } else {
+              setOtpMsg(data.error || 'Verification failed.', 'error');
+              document.getElementById('otpVerifyBtn').disabled = false;
+              inputs.forEach(function(inp) { inp.classList.add('otp-error'); });
+            }
+          })
+          .catch(function() {
+            setOtpMsg('Network error.', 'error');
+            document.getElementById('otpVerifyBtn').disabled = false;
+          });
+      };
+
+      function doFinalSubmit() {
+        const overlay = document.getElementById('submitOverlay');
+        document.getElementById('overlayText').textContent = 'Submitting your application...';
+        overlay.classList.add('active');
+
+        const formData = new FormData(document.getElementById('applyForm'));
+        const subtype = getSubtype();
+        if (subtype) formData.set('account_subtype', subtype);
+
+        fetch('api/apply.json', { method: 'POST', body: formData, credentials: 'same-origin' })
+          .then(function(r) { return r.json(); })
+          .then(function(data) {
+            overlay.classList.remove('active');
+            if (data.success) {
+              document.getElementById('confirmRef').textContent = data.reference_no;
+              document.getElementById('stepProgress').style.display = 'none';
+              showStep(6);
+            } else {
+              if (data.error && data.error.indexOf('OTP') !== -1) {
+                otpVerified = false;
+              }
+              alert(data.error || 'Something went wrong. Please try again.');
+            }
+          })
+          .catch(function() {
+            overlay.classList.remove('active');
+            alert('Network error. Please check your connection and try again.');
+          });
+      }
+
+      // OTP input behavior
+      (function() {
+        const inputs = document.querySelectorAll('#otpInputs input');
+        inputs.forEach(function(input, idx) {
+          input.addEventListener('input', function() {
+            this.value = this.value.replace(/\D/g, '');
+            this.classList.remove('otp-error');
+            if (this.value && idx < inputs.length - 1) {
+              inputs[idx + 1].focus();
+            }
+            checkOtpComplete();
+          });
+
+          input.addEventListener('keydown', function(e) {
+            if (e.key === 'Backspace' && !this.value && idx > 0) {
+              inputs[idx - 1].focus();
+              inputs[idx - 1].value = '';
+            }
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const btn = document.getElementById('otpVerifyBtn');
+              if (!btn.disabled) btn.click();
+            }
+          });
+
+          input.addEventListener('paste', function(e) {
+            e.preventDefault();
+            const paste = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+            for (let i = 0; i < paste.length && i < inputs.length; i++) {
+              inputs[i].value = paste[i];
+              inputs[i].classList.remove('otp-error');
+            }
+            if (paste.length >= 6) inputs[inputs.length - 1].focus();
+            else if (paste.length > 0) inputs[paste.length].focus();
+            checkOtpComplete();
+          });
+
+          input.addEventListener('focus', function() { this.select(); });
+        });
+
+        function checkOtpComplete() {
+          let code = '';
+          inputs.forEach(function(inp) { code += inp.value; });
+          document.getElementById('otpVerifyBtn').disabled = code.length < 6;
+        }
+      })();
+
+      window.handleFile = function(input) {
+        const area = input.closest('.file-upload-area');
+        if (input.files.length > 0) {
+          const f = input.files[0];
+          if (f.size > 5 * 1024 * 1024) {
+            alert('File exceeds 5MB limit.');
+            input.value = '';
+            return;
+          }
+          area.classList.add('has-file');
+          area.querySelector('p').innerHTML = '<span class="file-name">' + f.name + '</span>';
+          area.querySelector('i').className = 'fa fa-check-circle';
+        } else {
+          area.classList.remove('has-file');
+          area.querySelector('i').className = 'fa fa-cloud-upload';
+        }
+        document.getElementById('docError').style.display = 'none';
+      };
+
+      // Clear invalid state on radio change
+      document.querySelectorAll('input[name="id_type"]').forEach(function(r) {
+        r.addEventListener('change', function() {
+          document.querySelectorAll('input[name="id_type"]').forEach(function(el) { el.classList.remove('is-invalid'); });
+        });
+      });
+
+      // Generate CSRF token
+      document.getElementById('csrfToken').value = Math.random().toString(36).substr(2) + Date.now().toString(36);
+
+      // Auto-show review if returning to step 5
+      if (window.location.hash === '#review') {
+        setTimeout(function() { showStep(5); }, 300);
+      }
+    })();
+  </script>
+
+</body>
+</html>

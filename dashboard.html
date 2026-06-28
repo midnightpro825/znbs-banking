@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+
+        .dash-nav {
+            background: #36454f;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .dash-nav .logo h1 {
+            font-size: 1.3rem;
+            color: #fff;
+        }
+        .dash-nav .logo h1 span { color: #ff8303; }
+        .dash-nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .dash-nav .nav-right .user-info {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+        }
+        .dash-nav .nav-right .user-info strong { color: #fff; }
+        .btn-logout {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .btn-logout:hover { background: #dc3545; transform: translateY(-2px); }
+
+        .session-timer {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.7rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .session-timer.warning {
+            color: #ff8303;
+            border-color: rgba(255,131,3,0.3);
+            animation: pulse 1s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        .dash-body {
+            max-width: 1440px;
+            margin: 1.5rem auto;
+            padding: 0 1.5rem;
+        }
+        .dash-body .welcome h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #36454f;
+        }
+        .dash-body .welcome h1 span { color: #ff8303; }
+        .dash-body .welcome p { color: #888; font-size: 0.95rem; }
+
+        .account-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        .account-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid #f0f0f0;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .account-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff8303, #ffb04d);
+        }
+        .account-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+        .account-card .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #999;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+        .account-card .amount {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #36454f;
+            margin: 0.2rem 0;
+        }
+        .account-card .amount .currency { font-size: 1rem; color: #ff8303; }
+        .account-card .number {
+            font-size: 0.75rem;
+            color: #aaa;
+            font-family: monospace;
+        }
+        .account-card .account-icon {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            color: rgba(255,131,3,0.15);
+        }
+
+        .kyc-banner {
+            background: linear-gradient(135deg, #36454f, #2d3a42);
+            border-radius: 14px;
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1.2rem 0;
+        }
+        .kyc-banner .kyc-text { color: #fff; }
+        .kyc-banner .kyc-text h5 { font-weight: 700; margin-bottom: 0.2rem; }
+        .kyc-banner .kyc-text p { opacity: 0.8; font-size: 0.85rem; margin: 0; }
+        .kyc-banner .btn-kyc {
+            background: #ff8303;
+            color: #fff;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .kyc-banner .btn-kyc:hover { background: #e07000; transform: translateY(-2px); }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 0.8rem;
+            margin: 1.2rem 0;
+        }
+        .quick-actions a {
+            padding: 0.8rem 0.5rem;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            transition: 0.3s;
+            border: 2px solid transparent;
+            cursor: pointer;
+            font-family: 'Montserrat', Arial, sans-serif;
+            line-height: 1.4;
+            text-decoration: none;
+            display: block;
+        }
+        .quick-actions a:hover { transform: translateY(-3px); }
+        .quick-actions .btn-primary-q { background: #ff8303; color: #fff; border: none; }
+        .quick-actions .btn-primary-q:hover { background: #e07000; }
+        .quick-actions .btn-outline-q { background: #fff; border-color: #ff8303; color: #ff8303; }
+        .quick-actions .btn-outline-q:hover { background: #ff8303; color: #fff; }
+        .quick-actions .btn-green-q { background: #28a745; color: #fff; border: none; }
+        .quick-actions .btn-green-q:hover { background: #218838; }
+        .quick-actions .btn-purple-q { background: #6f42c1; color: #fff; border: none; }
+        .quick-actions .btn-purple-q:hover { background: #5a32a3; }
+        .quick-actions .btn-deposit { background: #17a2b8; color: #fff; border: none; }
+        .quick-actions .btn-deposit:hover { background: #138496; }
+        .quick-actions .btn-withdraw { background: #fd7e14; color: #fff; border: none; }
+        .quick-actions .btn-withdraw:hover { background: #e06b06; }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .dash-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 1.5rem;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+        .dash-card .card-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #36454f;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .dash-card .card-title .view-all {
+            font-size: 0.75rem;
+            color: #ff8303;
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: 'Montserrat', Arial, sans-serif;
+            text-decoration: none;
+        }
+        .dash-card .card-title .view-all:hover { text-decoration: underline; }
+
+        .transaction-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .transaction-item:last-child { border-bottom: none; }
+        .transaction-item .tx-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff8303;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .transaction-item .tx-info { flex: 1; margin-left: 0.8rem; }
+        .transaction-item .tx-info .tx-name { font-weight: 600; font-size: 0.9rem; color: #36454f; }
+        .transaction-item .tx-info .tx-date { font-size: 0.7rem; color: #999; }
+        .transaction-item .tx-amount { font-weight: 700; font-size: 0.95rem; }
+        .transaction-item .tx-amount.credit { color: #28a745; }
+        .transaction-item .tx-amount.debit { color: #dc3545; }
+
+        .loan-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .loan-item:last-child { border-bottom: none; }
+        .loan-item .loan-name { font-weight: 600; font-size: 0.9rem; color: #36454f; }
+        .loan-item .loan-amount { font-weight: 700; color: #dc3545; font-size: 0.9rem; }
+        .loan-item .loan-status {
+            font-size: 0.65rem;
+            padding: 0.15rem 0.6rem;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        .loan-item .loan-status.active { background: #d4edda; color: #155724; }
+        .loan-item .loan-status.pending { background: #fff3cd; color: #856404; }
+        .loan-item .loan-status.approved { background: #cce5ff; color: #004085; }
+
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.8rem;
+        }
+        .quick-links-grid a {
+            padding: 0.8rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #f0f0f0;
+            color: #36454f;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+        .quick-links-grid a:hover {
+            background: #ff8303;
+            color: #fff;
+            border-color: #ff8303;
+            transform: translateY(-2px);
+        }
+        .quick-links-grid a i { color: #ff8303; }
+        .quick-links-grid a:hover i { color: #fff; }
+
+        .dash-footer {
+            text-align: center;
+            padding: 1.5rem 0 1rem;
+            color: #999;
+            font-size: 0.8rem;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 2rem;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-content h2 { color: #36454f; margin-bottom: 0.5rem; font-size: 1.3rem; }
+        .modal-content p { color: #666; margin-bottom: 1rem; }
+        .modal-content .form-group { margin-bottom: 1rem; }
+        .modal-content .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+        }
+        .modal-content .form-group input,
+        .modal-content .form-group select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .modal-content .form-group input:focus,
+        .modal-content .form-group select:focus {
+            border-color: #ff8303;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255,131,3,0.1);
+        }
+        .modal-actions {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+        }
+        .modal-actions button {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+            border: none;
+        }
+        .modal-actions .btn-confirm { background: #ff8303; color: #fff; }
+        .modal-actions .btn-confirm:hover { background: #e07000; }
+        .modal-actions .btn-cancel { background: #f8f9fa; color: #555; border: 1px solid #dee2e6; }
+        .modal-actions .btn-cancel:hover { background: #e9ecef; }
+        .modal-close {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #999;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .modal-close:hover { color: #333; }
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-width: 380px;
+            width: 100%;
+        }
+        .toast {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            animation: slideInRight 0.4s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            border-left: 4px solid #ff8303;
+        }
+        .toast.success { border-left-color: #28a745; }
+        .toast.error { border-left-color: #dc3545; }
+        .toast.warning { border-left-color: #ffc107; }
+        .toast.info { border-left-color: #17a2b8; }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .toast .toast-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+        .toast .toast-body { flex: 1; }
+        .toast .toast-body .toast-title { font-weight: 600; font-size: 0.9rem; color: #36454f; }
+        .toast .toast-body .toast-message { font-size: 0.82rem; color: #666; margin-top: 0.1rem; }
+        .toast .toast-close {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0 0.2rem;
+        }
+        .toast .toast-close:hover { color: #333; }
+
+        @media (max-width: 992px) { .dash-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            .account-cards { grid-template-columns: 1fr 1fr; }
+            .quick-actions { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 576px) {
+            .account-cards { grid-template-columns: 1fr; }
+            .quick-actions { grid-template-columns: 1fr 1fr; }
+            .quick-links-grid { grid-template-columns: 1fr; }
+            .dash-nav { padding: 0.5rem 1rem; flex-direction: column; text-align: center; }
+            .dash-body { padding: 0 0.8rem; }
+            .dash-body .welcome h1 { font-size: 1.3rem; }
+            .dash-nav .nav-right { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== TOP NAVIGATION ===== -->
+    <nav class="dash-nav">
+        <div class="logo"><h1>ZNBS<span>Bank</span></h1></div>
+        <div class="nav-right">
+            <span class="user-info">Welcome, <strong id="userName">User</strong></span>
+            <span class="session-timer"><i class="fa fa-clock-o"></i> <span id="sessionTime">29:59</span></span>
+            <a href="/" style="color:rgba(255,255,255,0.7);text-decoration:none;font-size:0.85rem;">Home</a>
+            <button class="btn-logout" onclick="logout()"><i class="fa fa-sign-out"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== DASHBOARD BODY ===== -->
+    <div class="dash-body">
+        <div class="welcome">
+            <h1>Welcome back, <span id="userGreeting">User</span> 👋</h1>
+            <p>Here's a summary of your accounts and recent activity.</p>
+        </div>
+
+        <!-- KYC Banner -->
+        <div class="kyc-banner">
+            <div class="kyc-text">
+                <h5><i class="fa fa-shield"></i> KYC Update Required</h5>
+                <p>Please update your Know Your Customer (KYC) details to comply with regulatory requirements.</p>
+            </div>
+            <a href="/kyc.html" class="btn-kyc"><i class="fa fa-pencil-square-o"></i> Update KYC Now</a>
+        </div>
+
+        <!-- Account Cards -->
+        <div class="account-cards">
+            <div class="account-card" onclick="showAccountDetails()">
+                <div class="account-icon"><i class="fa fa-bank"></i></div>
+                <div class="label">Total Balance</div>
+                <div class="amount"><span class="currency">K</span> <span id="totalBalance">0.00</span></div>
+            </div>
+            <div class="account-card" onclick="showAccountDetails()">
+                <div class="account-icon"><i class="fa fa-piggy-bank"></i></div>
+                <div class="label">Savings</div>
+                <div class="amount"><span class="currency">K</span> <span id="savingsBalance">0.00</span></div>
+                <div class="number">#ZNBS-1001</div>
+            </div>
+            <div class="account-card" onclick="showAccountDetails()">
+                <div class="account-icon"><i class="fa fa-credit-card"></i></div>
+                <div class="label">Account Number</div>
+                <div class="amount" style="font-size:1rem;font-family:monospace;" id="accountNumber">ZNBS-000000</div>
+                <div class="number" id="userPhone">+260 97 1234567</div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <a href="#" class="btn-deposit" onclick="openModal('depositModal')"><i class="fa fa-arrow-down"></i> Deposit</a>
+            <a href="#" class="btn-withdraw" onclick="openModal('withdrawModal')"><i class="fa fa-arrow-up"></i> Withdraw</a>
+            <a href="#" class="btn-primary-q" onclick="openModal('transferModal')"><i class="fa fa-exchange-alt"></i> Transfer</a>
+            <a href="#" class="btn-green-q" onclick="openModal('mobileMoneyModal')"><i class="fa fa-mobile"></i> Mobile Money</a>
+            <a href="#" class="btn-outline-q" onclick="openModal('billModal')"><i class="fa fa-credit-card"></i> Pay Bills</a>
+            <a href="#" class="btn-purple-q" onclick="openModal('airtimeModal')"><i class="fa fa-phone"></i> Airtime</a>
+            <a href="/loans.html" class="btn-outline-q"><i class="fa fa-home"></i> Loans</a>
+            <a href="#" class="btn-outline-q" onclick="openModal('statementModal')"><i class="fa fa-file-invoice"></i> Statements</a>
+            <a href="/card-management.html" class="btn-outline-q"><i class="fa fa-credit-card"></i> Cards</a>
+            <a href="/settings.html" class="btn-outline-q"><i class="fa fa-cog"></i> Settings</a>
+            <a href="/security.html" class="btn-outline-q"><i class="fa fa-shield"></i> Security</a>
+            <a href="/account-management.html" class="btn-outline-q"><i class="fa fa-user"></i> Account</a>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dash-grid">
+            <div class="dash-card">
+                <div class="card-title">
+                    <span><i class="fa fa-line-chart" style="color:#ff8303;"></i> Spending Overview</span>
+                    <select id="chartPeriod" style="width:auto;padding:0.2rem 0.8rem;border-radius:999px;font-size:0.75rem;border:1px solid #e0e0e0;" onchange="updateChart()">
+                        <option value="6">Last 6 Months</option>
+                        <option value="3">Last 3 Months</option>
+                        <option value="12">Last 12 Months</option>
+                    </select>
+                </div>
+                <canvas id="spendingChart" height="180"></canvas>
+            </div>
+            <div class="dash-card">
+                <div class="card-title">
+                    <span><i class="fa fa-list" style="color:#ff8303;"></i> Recent Transactions</span>
+                    <a href="#" class="view-all" onclick="openModal('historyModal')">View All</a>
+                </div>
+                <div id="transactionList">
+                    <div class="transaction-item">
+                        <div class="tx-icon"><i class="fa fa-arrow-up"></i></div>
+                        <div class="tx-info"><div class="tx-name">Welcome Bonus</div><div class="tx-date">Today</div></div>
+                        <div class="tx-amount credit">+K 0.00</div>
+                    </div>
+                    <div style="text-align:center;color:#999;padding:1rem 0;">Start banking to see transactions</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loan Summary & Quick Links -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem;">
+            <div class="dash-card">
+                <div class="card-title">
+                    <span><i class="fa fa-home" style="color:#ff8303;"></i> Loan Summary</span>
+                    <a href="/loans.html" class="view-all">View Details</a>
+                </div>
+                <div id="loanList">
+                    <div style="text-align:center;color:#999;padding:1.5rem 0;">
+                        <i class="fa fa-check-circle" style="color:#28a745;font-size:1.5rem;display:block;margin-bottom:0.5rem;"></i>
+                        No active loans
+                    </div>
+                </div>
+            </div>
+            <div class="dash-card">
+                <div class="card-title"><span><i class="fa fa-link" style="color:#ff8303;"></i> Quick Links</span></div>
+                <div class="quick-links-grid">
+                    <a href="/branchlocator.html"><i class="fa fa-map-marker"></i><br>Branch Locator</a>
+                    <a href="/mortgageloans.html"><i class="fa fa-building"></i><br>Mortgages</a>
+                    <a href="/faq.html"><i class="fa fa-question-circle"></i><br>Help & FAQs</a>
+                    <a href="/kyc.html"><i class="fa fa-pencil-square-o"></i><br>KYC Update</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="dash-footer">
+            &copy; 2026 Zambia National Building Society. All rights reserved. | Secure Connection <i class="fa fa-lock" style="color:#28a745;"></i>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- Deposit Modal -->
+    <div class="modal-overlay" id="depositModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('depositModal')">&times;</button>
+            <h2><i class="fa fa-arrow-down" style="color:#28a745;"></i> Deposit Funds</h2>
+            <p>Add money to your account</p>
+            <form onsubmit="handleDeposit(event)">
+                <div class="form-group">
+                    <label>Amount (ZMW)</label>
+                    <input type="number" id="depositAmount" placeholder="0.00" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Deposit Method</label>
+                    <select required>
+                        <option>Bank Transfer</option>
+                        <option>Cash Deposit</option>
+                        <option>Cheque Deposit</option>
+                        <option>Mobile Money</option>
+                        <option>Salary</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Reference</label>
+                    <input type="text" placeholder="Deposit reference (optional)">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('depositModal')">Cancel</button>
+                    <button type="submit" class="btn-confirm">Deposit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Withdraw Modal -->
+    <div class="modal-overlay" id="withdrawModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('withdrawModal')">&times;</button>
+            <h2><i class="fa fa-arrow-up" style="color:#dc3545;"></i> Withdraw Funds</h2>
+            <p>Withdraw money from your account</p>
+            <form onsubmit="handleWithdraw(event)">
+                <div class="form-group">
+                    <label>Amount (ZMW)</label>
+                    <input type="number" id="withdrawAmount" placeholder="0.00" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Withdrawal Method</label>
+                    <select required>
+                        <option>Bank Transfer</option>
+                        <option>Cash Withdrawal</option>
+                        <option>Mobile Money</option>
+                        <option>Cheque</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Available Balance</label>
+                    <input type="text" id="withdrawBalance" value="K 0.00" disabled style="background:#f8f9fa;">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('withdrawModal')">Cancel</button>
+                    <button type="submit" class="btn-confirm">Withdraw</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Transfer Modal -->
+    <div class="modal-overlay" id="transferModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('transferModal')">&times;</button>
+            <h2><i class="fa fa-exchange-alt" style="color:#ff8303;"></i> Transfer Funds</h2>
+            <p>Send money to another account</p>
+            <form onsubmit="handleTransfer(event)">
+                <div class="form-group">
+                    <label>From Account</label>
+                    <select required>
+                        <option>Savings Account (K <span id="transferFromBalance">0.00</span>)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>To Account</label>
+                    <select required>
+                        <option>ZNBS Account</option>
+                        <option>Other ZNBS Account</option>
+                        <option>Zanaco</option>
+                        <option>Stanbic</option>
+                        <option>Standard Chartered</option>
+                        <option>ABSA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Account Number</label>
+                    <input type="text" placeholder="Enter account number" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount (ZMW)</label>
+                    <input type="number" id="transferAmount" placeholder="0.00" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Available Balance</label>
+                    <input type="text" id="transferBalance" value="K 0.00" disabled style="background:#f8f9fa;">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('transferModal')">Cancel</button>
+                    <button type="submit" class="btn-confirm">Transfer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mobile Money Modal -->
+    <div class="modal-overlay" id="mobileMoneyModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('mobileMoneyModal')">&times;</button>
+            <h2><i class="fa fa-mobile" style="color:#ff8303;"></i> Mobile Money</h2>
+            <p>Send money via mobile</p>
+            <form onsubmit="handleMobileMoney(event)">
+                <div class="form-group">
+                    <label>Provider</label>
+                    <select required>
+                        <option>MTN MoMo</option>
+                        <option>Airtel Money</option>
+                        <option>Zamtel Kwacha</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" placeholder="0977XXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount (ZMW)</label>
+                    <input type="number" id="mmAmount" placeholder="0.00" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Available Balance</label>
+                    <input type="text" id="mmBalance" value="K 0.00" disabled style="background:#f8f9fa;">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('mobileMoneyModal')">Cancel</button>
+                    <button type="submit" class="btn-confirm">Send Money</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bill Payment Modal -->
+    <div class="modal-overlay" id="billModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('billModal')">&times;</button>
+            <h2><i class="fa fa-credit-card" style="color:#ff8303;"></i> Pay Bills</h2>
+            <p>Pay your utility bills</p>
+            <form onsubmit="handleBillPayment(event)">
+                <div class="form-group">
+                    <label>Bill Type</label>
+                    <select required>
+                        <option>ZESCO Electricity</option>
+                        <option>Lusaka Water</option>
+                        <option>DStv</option>
+                        <option>ZAMTEL</option>
+                        <option>Airtel</option>
+                        <option>MTN</option>
+                        <option>GOTV</option>
+                        <option>ZAFAA</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Account Number</label>
+                    <input type="text" placeholder="Enter account number" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount (ZMW)</label>
+                    <input type="number" id="billAmount" placeholder="0.00" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Available Balance</label>
+                    <input type="text" id="billBalance" value="K 0.00" disabled style="background:#f8f9fa;">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('billModal')">Cancel</button>
+                    <button type="submit" class="btn-confirm">Pay Bill</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Airtime Modal -->
+    <div class="modal-overlay" id="airtimeModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('airtimeModal')">&times;</button>
+            <h2><i class="fa fa-phone" style="color:#ff8303;"></i> Buy Airtime</h2>
+            <p>Top up your phone</p>
+            <form onsubmit="handleAirtime(event)">
+                <div class="form-group">
+                    <label>Network</label>
+                    <select required>
+                        <option>MTN</option>
+                        <option>Airtel</option>
+                        <option>ZAMTEL</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="0977XXXXXX" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount</label>
+                    <select required>
+                        <option>K5.00</option>
+                        <option>K10.00</option>
+                        <option>K20.00</option>
+                        <option>K50.00</option>
+                        <option>K100.00</option>
+                        <option>K200.00</option>
+                        <option>K500.00</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('airtimeModal')">Cancel</button>
+                    <button type="submit" class="btn-confirm">Buy Airtime</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Statement Modal -->
+    <div class="modal-overlay" id="statementModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('statementModal')">&times;</button>
+            <h2><i class="fa fa-file-invoice" style="color:#ff8303;"></i> E-Statement</h2>
+            <p>Download your account statement</p>
+            <form onsubmit="handleStatement(event)">
+                <div class="form-group">
+                    <label>Account</label>
+                    <select required>
+                        <option>Savings Account</option>
+                        <option>Salary Account</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Period</label>
+                    <select required>
+                        <option>Last 30 days</option>
+                        <option>Last 3 months</option>
+                        <option>Last 6 months</option>
+                        <option>Last 12 months</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Format</label>
+                    <select required>
+                        <option>PDF</option>
+                        <option>CSV</option>
+                        <option>Excel</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeModal('statementModal')">Cancel</button>
+                    <button type="submit" class="btn-confirm">Download</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('historyModal')">&times;</button>
+            <h2><i class="fa fa-history" style="color:#ff8303;"></i> Transaction History</h2>
+            <p>All your transactions</p>
+            <div id="historyContent" style="padding:0.5rem 0;">
+                <div style="text-align:center;color:#999;padding:1rem 0;">No transactions yet</div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal('historyModal')">Close</button>
+                <button class="btn-confirm" onclick="showToast('success','Download','Statement downloaded!')"><i class="fa fa-download"></i> Download PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- SCRIPTS -->
+    <!-- ============================================================ -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        // ============================================================
+        // USER DATA
+        // ============================================================
+        let currentBalance = 1250.00;
+        const userData = {
+            name: 'John Doe',
+            username: 'demo',
+            phone: '+260971234567',
+            accountNumber: 'ZNBS-123456'
+        };
+
+        // Update user info
+        document.getElementById('userName').textContent = userData.name;
+        document.getElementById('userGreeting').textContent = userData.name.split(' ')[0];
+        document.getElementById('accountNumber').textContent = userData.accountNumber;
+        document.getElementById('userPhone').textContent = userData.phone;
+        document.getElementById('totalBalance').textContent = currentBalance.toFixed(2);
+        document.getElementById('savingsBalance').textContent = currentBalance.toFixed(2);
+
+        // ============================================================
+        // TOAST NOTIFICATIONS
+        // ============================================================
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.innerHTML = '<div class="toast-icon">' + (icons[type] || 'ℹ️') + '</div>' +
+                '<div class="toast-body">' +
+                    '<div class="toast-title">' + title + '</div>' +
+                    '<div class="toast-message">' + message + '</div>' +
+                '</div>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
+            
+            container.appendChild(toast);
+            setTimeout(function() {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(100px)';
+                    toast.style.transition = '0.3s';
+                    setTimeout(function() { toast.remove(); }, 300);
+                }
+            }, 4000);
+        }
+
+        // ============================================================
+        // BALANCE FUNCTIONS
+        // ============================================================
+        function checkBalance(amount) {
+            if (amount > currentBalance) {
+                showToast('error', 'Insufficient Balance', 'You have K' + currentBalance.toFixed(2) + ' available.');
+                return false;
+            }
+            return true;
+        }
+
+        function updatePageBalance(newBalance) {
+            currentBalance = newBalance;
+            document.getElementById('totalBalance').textContent = currentBalance.toFixed(2);
+            document.getElementById('savingsBalance').textContent = currentBalance.toFixed(2);
+            
+            document.querySelectorAll('#withdrawBalance, #transferBalance, #mmBalance, #billBalance, #transferFromBalance').forEach(el => {
+                if (el) el.textContent = 'K ' + currentBalance.toFixed(2);
+            });
+        }
+
+        // ============================================================
+        // MODAL FUNCTIONS
+        // ============================================================
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            document.querySelectorAll('#withdrawBalance, #transferBalance, #mmBalance, #billBalance, #transferFromBalance').forEach(el => {
+                if (el) el.textContent = 'K ' + currentBalance.toFixed(2);
+            });
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(function(modal) {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // ============================================================
+        // FORM HANDLERS
+        // ============================================================
+        function handleDeposit(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            if (isNaN(amount) || amount <= 0) {
+                showToast('error', 'Invalid Amount', 'Please enter a valid amount.');
+                return;
+            }
+            
+            currentBalance += amount;
+            updatePageBalance(currentBalance);
+            showToast('success', 'Deposit Successful', 'K' + amount.toFixed(2) + ' deposited successfully!');
+            closeModal('depositModal');
+            document.getElementById('depositAmount').value = '';
+        }
+
+        function handleWithdraw(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            if (isNaN(amount) || amount <= 0) {
+                showToast('error', 'Invalid Amount', 'Please enter a valid amount.');
+                return;
+            }
+            if (!checkBalance(amount)) return;
+            
+            const user = JSON.parse(localStorage.getItem('znbs_user') || '{"username":"demo"}');
+            
+            fetch('/api/withdraw', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    username: user.username || 'demo', 
+                    amount: amount,
+                    method: document.querySelector('#withdrawModal select').value || 'Bank Transfer'
+                })
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    showToast('success', 'Withdrawal Requested', 'Your withdrawal request has been submitted for approval.');
+                    closeModal('withdrawModal');
+                    document.getElementById('withdrawAmount').value = '';
+                } else {
+                    showToast('error', 'Withdrawal Failed', result.message || 'Please try again.');
+                }
+            })
+            .catch(err => {
+                showToast('error', 'Error', 'Network error. Please try again.');
+            });
+        }
+
+        function handleTransfer(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('transferAmount').value);
+            if (isNaN(amount) || amount <= 0) {
+                showToast('error', 'Invalid Amount', 'Please enter a valid amount.');
+                return;
+            }
+            if (!checkBalance(amount)) return;
+            
+            const user = JSON.parse(localStorage.getItem('znbs_user') || '{"username":"demo"}');
+            
+            fetch('/api/transfer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    username: user.username || 'demo', 
+                    amount: amount,
+                    toAccount: document.querySelector('#transferModal select option:checked')?.text || 'Other Account'
+                })
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    showToast('success', 'Transfer Requested', 'Your transfer request has been submitted for approval.');
+                    closeModal('transferModal');
+                    document.getElementById('transferAmount').value = '';
+                } else {
+                    showToast('error', 'Transfer Failed', result.message || 'Please try again.');
+                }
+            })
+            .catch(err => {
+                showToast('error', 'Error', 'Network error. Please try again.');
+            });
+        }
+
+        function handleMobileMoney(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('mmAmount').value);
+            if (isNaN(amount) || amount <= 0) {
+                showToast('error', 'Invalid Amount', 'Please enter a valid amount.');
+                return;
+            }
+            if (!checkBalance(amount)) return;
+            
+            const user = JSON.parse(localStorage.getItem('znbs_user') || '{"username":"demo"}');
+            const provider = document.querySelector('#mobileMoneyModal select')?.value || 'MTN MoMo';
+            const phone = document.querySelector('#mobileMoneyModal input[type="tel"]')?.value || '';
+            
+            fetch('/api/transfer', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    username: user.username || 'demo', 
+                    amount: amount,
+                    toAccount: 'Mobile Money - ' + provider + ' to ' + phone
+                })
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    showToast('success', 'Mobile Money', 'K' + amount.toFixed(2) + ' sent via mobile money!');
+                    closeModal('mobileMoneyModal');
+                    document.getElementById('mmAmount').value = '';
+                } else {
+                    showToast('error', 'Mobile Money Failed', result.message || 'Insufficient balance.');
+                }
+            })
+            .catch(err => {
+                showToast('error', 'Error', 'Network error. Please try again.');
+            });
+        }
+
+        function handleBillPayment(e) {
+            e.preventDefault();
+            const amount = parseFloat(document.getElementById('billAmount').value);
+            if (isNaN(amount) || amount <= 0) {
+                showToast('error', 'Invalid Amount', 'Please enter a valid amount.');
+                return;
+            }
+            if (!checkBalance(amount)) return;
+            
+            currentBalance -= amount;
+            updatePageBalance(currentBalance);
+            showToast('success', 'Bill Payment', 'K' + amount.toFixed(2) + ' bill payment successful!');
+            closeModal('billModal');
+            document.getElementById('billAmount').value = '';
+        }
+
+        function handleAirtime(e) {
+            e.preventDefault();
+            const select = document.querySelector('#airtimeModal select');
+            const amount = parseFloat(select.value.replace('K', ''));
+            if (isNaN(amount) || amount <= 0) {
+                showToast('error', 'Invalid Amount', 'Please select a valid amount.');
+                return;
+            }
+            if (!checkBalance(amount)) return;
+            
+            currentBalance -= amount;
+            updatePageBalance(currentBalance);
+            showToast('success', 'Airtime', '✅ Airtime purchased successfully!');
+            closeModal('airtimeModal');
+        }
+
+        function handleStatement(e) {
+            e.preventDefault();
+            showToast('success', 'Statement', '📄 Statement downloaded successfully!');
+            closeModal('statementModal');
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                showToast('info', 'Logout', 'Logging out...');
+                setTimeout(function() {
+                    window.location.href = '/znbs-login.html';
+                }, 1000);
+            }
+        }
+
+        // ============================================================
+        // CHART
+        // ============================================================
+        let chartInstance;
+
+        function initChart() {
+            const ctx = document.getElementById('spendingChart').getContext('2d');
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        label: 'Income',
+                        data: [12000, 14000, 13000, 16000, 15000, 18000],
+                        borderColor: '#28a745',
+                        backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3
+                    }, {
+                        label: 'Expenses',
+                        data: [8000, 9000, 8500, 10000, 9500, 11000],
+                        borderColor: '#dc3545',
+                        backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { font: { family: 'Montserrat', size: 11 } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                font: { family: 'Montserrat', size: 10 },
+                                callback: function(value) { return 'K' + value.toLocaleString(); }
+                            }
+                        },
+                        x: { ticks: { font: { family: 'Montserrat', size: 10 } } }
+                    }
+                }
+            });
+        }
+
+        function updateChart() {
+            const period = parseInt(document.getElementById('chartPeriod').value) || 6;
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const labels = months.slice(-period);
+            const income = labels.map(function() { return Math.floor(Math.random() * 8000) + 10000; });
+            const expenses = labels.map(function() { return Math.floor(Math.random() * 5000) + 5000; });
+
+            if (chartInstance) {
+                chartInstance.data.labels = labels;
+                chartInstance.data.datasets[0].data = income;
+                chartInstance.data.datasets[1].data = expenses;
+                chartInstance.update();
+            }
+        }
+
+        function showAccountDetails() {
+            showToast('info', 'Account Details', 'Balance: K' + currentBalance.toFixed(2));
+        }
+
+        // ============================================================
+        // SESSION TIMER
+        // ============================================================
+        let timeLeft = 1799;
+        const timerEl = document.getElementById('sessionTime');
+        const timerContainer = document.querySelector('.session-timer');
+
+        setInterval(function() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            timerEl.textContent = String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+            
+            if (timeLeft < 300) {
+                timerContainer.classList.add('warning');
+            }
+            
+            if (timeLeft === 300) {
+                showToast('warning', 'Session Expiring', 'Your session will expire in 5 minutes!');
+            }
+            
+            if (timeLeft <= 0) {
+                showToast('error', 'Session Expired', 'Please login again.');
+                setTimeout(function() { window.location.href = '/znbs-login.html'; }, 2000);
+            }
+            timeLeft--;
+        }, 1000);
+
+        document.addEventListener('click', function() { timeLeft = 1799; timerContainer.classList.remove('warning'); });
+        document.addEventListener('keydown', function() { timeLeft = 1799; timerContainer.classList.remove('warning'); });
+
+        // ============================================================
+        // INITIALIZE
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', function() {
+            initChart();
+            updatePageBalance(currentBalance);
+            setTimeout(function() {
+                showToast('success', 'Welcome Back!', 'You are logged in as ' + userData.name);
+            }, 500);
+        });
+    </script>
+
+</body>
+</html>

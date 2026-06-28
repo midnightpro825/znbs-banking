@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#36454F">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/x-icon" href="images/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+    integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <title>ZNBS - Mobile Banking</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* ===== TOP NAVIGATION ===== */
+    .navbar {
+      background: #36454f !important;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    .navbar .nav-link {
+      color: rgba(255,255,255,0.92) !important;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      transition: 0.3s;
+    }
+    .navbar .nav-link:hover {
+      color: #ff8303 !important;
+      background: rgba(255,255,255,0.06);
+    }
+    .navbar .nav-link.active {
+      color: #fff !important;
+      background: #ff8303 !important;
+    }
+    .navbar .dropdown-menu {
+      background: #fff !important;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+      border: none;
+      padding: 0.5rem 0;
+    }
+    .navbar .dropdown-item {
+      color: #36454f !important;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 0.5rem 1.2rem;
+      transition: 0.3s;
+    }
+    .navbar .dropdown-item:hover {
+      background: #ff8303 !important;
+      color: #fff !important;
+    }
+    .logo-caption { max-height: 46px; width: auto; }
+    .btn-online-banking {
+      background: #ff8303 !important;
+      border: none !important;
+      color: #fff !important;
+      border-radius: 999px;
+      padding: 0.4rem 1.3rem;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .btn-online-banking:hover {
+      background: #e07000 !important;
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO BANNER ===== */
+    .mobile-hero {
+      margin-top: 5rem;
+      position: relative;
+      background: linear-gradient(135deg, #2d3a42, #36454f);
+      padding: 2.5rem 0;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    .mobile-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0%, rgba(255,131,3,0.06) 100%);
+      pointer-events: none;
+    }
+    .mobile-hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .mobile-hero h1 span { color: #ff8303; }
+    .mobile-hero p {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* ===== CONTENT ===== */
+    .mobile-section {
+      padding: 2.5rem 0 3.5rem;
+      background: #fff;
+    }
+    .mobile-section h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #36454f;
+      margin-bottom: 1rem;
+    }
+    .mobile-section p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.8;
+    }
+    .mobile-section .app-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1.5rem 0;
+    }
+    .mobile-section .app-buttons a img {
+      height: 50px;
+      width: auto;
+      transition: 0.3s;
+    }
+    .mobile-section .app-buttons a img:hover {
+      transform: scale(1.05);
+    }
+    .mobile-features {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+    }
+    .mobile-features li {
+      padding: 0.6rem 0;
+      font-size: 0.95rem;
+      color: #555;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mobile-features li:last-child { border-bottom: none; }
+    .mobile-features .check {
+      color: #ff8303;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #36454f !important;
+      color: #fff !important;
+      padding: 0;
+    }
+    .footer-orange-line {
+      height: 4px;
+      background: linear-gradient(90deg, #ff8303, #ffb04d, #ff8303);
+      width: 100%;
+    }
+    .footer-content { padding: 30px 0 15px; }
+    .footer a {
+      color: #ccc !important;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    .footer a:hover { color: #ff8303 !important; }
+    .footer h5 {
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.8rem;
+    }
+    .footer .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    .footer .footer-links li { padding: 4px 0; }
+    .footer-brand p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      max-width: 320px;
+      line-height: 1.6;
+      margin: 0.5rem 0 1rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 8px;
+    }
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      color: #fff !important;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+    .footer-social a:hover {
+      background: #ff8303 !important;
+      transform: translateY(-2px);
+    }
+    .footer-divider {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin: 1rem 0 0.8rem;
+    }
+    .footer-copyright {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .znbs-float-stack {
+      position: fixed;
+      z-index: 1030;
+      bottom: max(1.5rem, env(safe-area-inset-bottom, 0px) + 0.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      pointer-events: none;
+    }
+    .znbs-float-stack--left {
+      right: auto;
+      left: max(1.5rem, env(safe-area-inset-left, 0px) + 0.5rem);
+      align-items: flex-start;
+    }
+    .znbs-float-stack--right {
+      left: auto;
+      right: max(1.5rem, env(safe-area-inset-right, 0px) + 0.5rem);
+      align-items: flex-end;
+    }
+    .znbs-float-stack > a { pointer-events: auto; }
+    .znbs-float-apply {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem 0.5rem 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff !important;
+      text-decoration: none !important;
+      background: linear-gradient(145deg, #ff8f1a, #ff8303, #f07800);
+      border-radius: 999px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: 0.3s;
+      line-height: 1.2;
+    }
+    .znbs-float-apply:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.26);
+    }
+    .znbs-float-apply-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      color: #ff8303;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 768px) {
+      .mobile-hero { padding: 2rem 0; }
+      .mobile-hero h1 { font-size: 1.8rem; }
+      .mobile-hero p { font-size: 1rem; }
+    }
+    @media (max-width: 576px) {
+      .mobile-section .app-buttons a img { height: 40px; }
+      .znbs-float-apply { font-size: 0.75rem; padding: 0.4rem 0.7rem 0.4rem 0.4rem; }
+      .znbs-float-apply-icon { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <div class="container-fluid my-1">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index-full.html">
+          <div class="group-1 group">
+            <img class="logo-caption" src="images/logo-caption.png" alt="ZNBS">
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index-full.html">Home</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">About Us</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="aboutus.html">About Us</a></li>
+                <li><a class="dropdown-item" href="management.html">Senior Management</a></li>
+                <li><a class="dropdown-item" href="boardteam.html">Board of Directors</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+            <li class="nav-item"><a class="nav-link" href="announcements.html">Announcements</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link active dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Banking & Mortgages</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="savingsaccounts.html">Types of Accounts <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="savingsaccounts.html">Savings Accounts</a></li>
+                    <li><a class="dropdown-item" href="investimentaccounts.html">Investment Accounts</a></li>
+                    <li><a class="dropdown-item" href="businessaccounts.html">Business Accounts</a></li>
+                  </ul>
+                </li>
+                <li><a class="dropdown-item" href="#">Digital Banking <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="mobilebanking.html">Mobile Banking</a></li>
+                    <li><a class="dropdown-item" href="internetbanking.html">Internet Banking</a></li>
+                    <li><a class="dropdown-item" href="agencybanking.html">Agency Banking</a></li>
+                  </ul>
+                </li>
+                <li><a class="dropdown-item" href="bankingloans.html">Banking Loans</a></li>
+                <li><a class="dropdown-item" href="mortgageloans.html">Mortgages <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="mortgageloans.html">Mortgage Loan</a></li>
+                    <li><a class="dropdown-item" href="mortgagerequirements.html">Mortgage Requirements</a></li>
+                    <li><a class="dropdown-item" href="diasporamortgage.html">Diaspora Mortgage</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" target="_blank" href="https://property.znbs.co.zm/">Properties & Estates</a></li>
+            <li class="nav-item"><a class="nav-link" href="downloads.html">Downloads</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="contactus.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Contact Us</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="branchlocator.html">Branch Contact</a></li>
+                <li><a class="dropdown-item" href="faq.html">Help & FAQs</a></li>
+                <li><a class="dropdown-item" href="policies.html">Trust & Compliance</a></li>
+                <li><a class="dropdown-item" href="contactus.html">Contact Us</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="znbs-login.html"><button type="button" class="btn-online-banking mx-3 text-center">Online Banking</button></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="mobile-hero">
+    <div class="container">
+      <h1>Mobile <span>Banking</span></h1>
+      <p>Bank on the go with ZNBS Mobile Banking — convenient, secure, and available anytime, anywhere.</p>
+    </div>
+  </section>
+
+  <!-- ===== CONTENT ===== -->
+  <section class="mobile-section">
+    <div class="container">
+      <h2>Mobile Banking</h2>
+
+      <div class="app-buttons">
+        <a href="https://play.google.com/store/apps/details?id=zm.co.znbs&hl=en_IN&gl=US" target="_blank">
+          <img src="images/google-play.png" alt="Google Play">
+        </a>
+        <a href="https://apps.apple.com/us/app/znbs-mobile-banking/id1495315829" target="_blank">
+          <img src="images/ios-store.png" alt="App Store">
+        </a>
+      </div>
+
+      <p>ZNBS offers you the ease and convenience of conducting transactions in an environment you feel most comfortable with. You can get alerts and notifications and check balances. Discover quick, simple and convenient way to take command of your bank account, on your mobile phone the following advantages:</p>
+
+      <ul class="mobile-features">
+        <li><span class="check">✓</span> Convenient way to access your account</li>
+        <li><span class="check">✓</span> Safe and Secure Banking</li>
+        <li><span class="check">✓</span> Banking services without Internet on the USSD platform</li>
+      </ul>
+
+      <p>Our mobile banking services work with almost all types of handsets and help you access your Bank account anytime, anywhere. A quick and easy registration is all you need to avail ZNBS Mobile Banking services. Get started with Mobile Banking by dialing <strong>*686#</strong> and subscribe NOW! Ts and Cs Apply</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-orange-line"></div>
+    <div class="footer-content">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-12 footer-brand">
+            <img src="images/logo-caption.png" alt="ZNBS" style="max-height:46px;margin-bottom:8px;">
+            <p>Trusted mortgage and savings solutions for individuals, businesses, and communities across Zambia.</p>
+            <div class="footer-social">
+              <a href="#"><i class="fa fa-facebook"></i></a>
+              <a href="#"><i class="fa fa-instagram"></i></a>
+              <a href="#"><i class="fa fa-twitter"></i></a>
+              <a href="#"><i class="fa fa-youtube-play"></i></a>
+              <a href="#"><i class="fa fa-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>About Us</h5>
+            <ul class="footer-links">
+              <li><a href="aboutus.html">History</a></li>
+              <li><a href="management.html">Our Management Team</a></li>
+              <li><a href="policies.html">Trust &amp; Compliance</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Loans</h5>
+            <ul class="footer-links">
+              <li><a href="mortgageloans.html">Home Loan</a></li>
+              <li><a href="bankingloans.html">Personal Loan</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Useful Links</h5>
+            <ul class="footer-links">
+              <li><a href="downloads.html">Downloads</a></li>
+              <li><a href="branchlocator.html">Branch Contact</a></li>
+              <li><a href="faq.html">Help &amp; FAQs</a></li>
+              <li><a href="news.html">News</a></li>
+              <li><a href="announcements.html">Announcements</a></li>
+              <li><a href="complaint.html">Complaint</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Rates &amp; Charges</h5>
+            <ul class="footer-links">
+              <li><a href="files/UPDATED_TARRIF_CHARGES_2025.pdf" target="_blank">Tariff guides</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-copyright">
+          &copy; 2026 Zambia National Building Society. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING BUTTONS ===== -->
+  <div class="znbs-float-stack znbs-float-stack--left" role="navigation" aria-label="Help">
+    <a href="faq.html" class="znbs-float-apply" aria-label="Help and FAQs">
+      <span class="znbs-float-apply-icon" aria-hidden="true"><i class="fa fa-question-circle"></i></span>
+      <span class="znbs-float-apply-label">Help</span>
+    </a>
+  </div>
+
+  <div class="znbs-float-stack znbs-float-stack--right" role="navigation" aria-label="KYC update">
+    <a href="apply.html" class="znbs-float-apply" aria-label="KYC update">
+      <span class="znbs-float-apply-icon" aria-hidden="true"><i class="fa fa-pencil-square-o"></i></span>
+      <span class="znbs-float-apply-label">KYC Update</span>
+    </a>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+
+</body>
+</html>

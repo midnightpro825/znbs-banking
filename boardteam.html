@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#36454F">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" type="image/x-icon" href="images/favicon/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+    integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <title>ZNBS - Board of Directors</title>
+
+  <style>
+    /* ===== GLOBAL ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* ===== TOP NAVIGATION ===== */
+    .navbar {
+      background: #36454f !important;
+      padding: 0.5rem 0;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+    }
+    .navbar .nav-link {
+      color: rgba(255,255,255,0.92) !important;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      transition: 0.3s;
+    }
+    .navbar .nav-link:hover {
+      color: #ff8303 !important;
+      background: rgba(255,255,255,0.06);
+    }
+    .navbar .nav-link.active {
+      color: #fff !important;
+      background: #ff8303 !important;
+    }
+    .navbar .dropdown-menu {
+      background: #fff !important;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+      border: none;
+      padding: 0.5rem 0;
+    }
+    .navbar .dropdown-item {
+      color: #36454f !important;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 0.5rem 1.2rem;
+      transition: 0.3s;
+    }
+    .navbar .dropdown-item:hover {
+      background: #ff8303 !important;
+      color: #fff !important;
+    }
+    .logo-caption { max-height: 46px; width: auto; }
+    .btn-online-banking {
+      background: #ff8303 !important;
+      border: none !important;
+      color: #fff !important;
+      border-radius: 999px;
+      padding: 0.4rem 1.3rem;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    .btn-online-banking:hover {
+      background: #e07000 !important;
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO BANNER ===== */
+    .board-hero {
+      margin-top: 5rem;
+      position: relative;
+      background: linear-gradient(135deg, #2d3a42, #36454f);
+      padding: 2.5rem 0;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    .board-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(135deg, transparent 0%, rgba(255,131,3,0.06) 100%);
+      pointer-events: none;
+    }
+    .board-hero h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 0.3rem;
+    }
+    .board-hero h1 span { color: #ff8303; }
+    .board-hero p {
+      font-size: 1.1rem;
+      opacity: 0.8;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* ===== BOARD SECTION ===== */
+    .board-section {
+      padding: 3rem 0 4rem;
+      background: #fff;
+    }
+
+    /* Board Chairperson - Featured */
+    .board-chairperson {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      background: #f8f9fa;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      border: 1px solid #f0f0f0;
+    }
+    .board-chairperson .chair-image {
+      flex-shrink: 0;
+      width: 220px;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .board-chairperson .chair-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .board-chairperson .chair-info h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #36454f;
+      margin-bottom: 0.2rem;
+    }
+    .board-chairperson .chair-info .title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ff8303;
+      margin-bottom: 0.8rem;
+    }
+    .board-chairperson .chair-info .bio {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    /* Board Grid */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+    .board-card {
+      background: #fff;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #f0f0f0;
+      transition: 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+    .board-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+      border-color: rgba(255,131,3,0.2);
+    }
+    .board-card .card-image {
+      height: 200px;
+      overflow: hidden;
+      background: #e9ecef;
+    }
+    .board-card .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+    .board-card:hover .card-image img {
+      transform: scale(1.03);
+    }
+    .board-card .card-body {
+      padding: 1.2rem 1.2rem 0.8rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .board-card .card-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #36454f;
+      margin-bottom: 0.1rem;
+    }
+    .board-card .card-body .role {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ff8303;
+      margin-bottom: 0.5rem;
+    }
+    .board-card .card-body .bio-short {
+      font-size: 0.85rem;
+      color: #666;
+      line-height: 1.6;
+      flex: 1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .board-card .card-footer {
+      padding: 0.6rem 1.2rem 1rem;
+      border-top: 1px solid #f5f5f5;
+    }
+    .btn-bio {
+      background: none;
+      border: none;
+      color: #ff8303;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 0;
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .btn-bio:hover {
+      color: #e07000;
+      gap: 0.6rem;
+    }
+
+    /* Bio Modal */
+    .bio-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    .bio-modal.active {
+      display: flex;
+    }
+    .bio-modal-content {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bio-modal-content .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.8rem;
+    }
+    .bio-modal-content .modal-header h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #36454f;
+    }
+    .bio-modal-content .modal-header .role {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ff8303;
+    }
+    .bio-modal-content .modal-body {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.7;
+    }
+    .btn-close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: #999;
+      cursor: pointer;
+      transition: 0.3s;
+      line-height: 1;
+    }
+    .btn-close-modal:hover { color: #333; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #36454f !important;
+      color: #fff !important;
+      padding: 0;
+    }
+    .footer-orange-line {
+      height: 4px;
+      background: linear-gradient(90deg, #ff8303, #ffb04d, #ff8303);
+      width: 100%;
+    }
+    .footer-content { padding: 30px 0 15px; }
+    .footer a {
+      color: #ccc !important;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    .footer a:hover { color: #ff8303 !important; }
+    .footer h5 {
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 0.8rem;
+    }
+    .footer .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    .footer .footer-links li { padding: 4px 0; }
+    .footer-brand p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      max-width: 320px;
+      line-height: 1.6;
+      margin: 0.5rem 0 1rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 8px;
+    }
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      color: #fff !important;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+    .footer-social a:hover {
+      background: #ff8303 !important;
+      transform: translateY(-2px);
+    }
+    .footer-divider {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin: 1rem 0 0.8rem;
+    }
+    .footer-copyright {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.75rem;
+      text-align: center;
+    }
+
+    /* ===== FLOATING BUTTONS ===== */
+    .znbs-float-stack {
+      position: fixed;
+      z-index: 1030;
+      bottom: max(1.5rem, env(safe-area-inset-bottom, 0px) + 0.5rem);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      pointer-events: none;
+    }
+    .znbs-float-stack--left {
+      right: auto;
+      left: max(1.5rem, env(safe-area-inset-left, 0px) + 0.5rem);
+      align-items: flex-start;
+    }
+    .znbs-float-stack--right {
+      left: auto;
+      right: max(1.5rem, env(safe-area-inset-right, 0px) + 0.5rem);
+      align-items: flex-end;
+    }
+    .znbs-float-stack > a { pointer-events: auto; }
+    .znbs-float-apply {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem 0.5rem 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff !important;
+      text-decoration: none !important;
+      background: linear-gradient(145deg, #ff8f1a, #ff8303, #f07800);
+      border-radius: 999px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22);
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: 0.3s;
+      line-height: 1.2;
+    }
+    .znbs-float-apply:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.26);
+    }
+    .znbs-float-apply-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      color: #ff8303;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 992px) {
+      .board-grid { grid-template-columns: repeat(2, 1fr); }
+      .board-hero h1 { font-size: 2.2rem; }
+      .board-chairperson { flex-direction: column; align-items: center; text-align: center; }
+      .board-chairperson .chair-image { width: 180px; height: 180px; }
+    }
+    @media (max-width: 768px) {
+      .board-hero { padding: 2rem 0; }
+      .board-hero h1 { font-size: 1.8rem; }
+      .board-hero p { font-size: 1rem; }
+      .board-chairperson { padding: 1.5rem; }
+      .board-chairperson .chair-info h2 { font-size: 1.3rem; }
+      .board-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+      .board-card .card-image { height: 160px; }
+    }
+    @media (max-width: 576px) {
+      .board-grid { grid-template-columns: 1fr; }
+      .board-chairperson .chair-image { width: 140px; height: 140px; }
+      .bio-modal-content { padding: 1.5rem; }
+      .znbs-float-apply { font-size: 0.75rem; padding: 0.4rem 0.7rem 0.4rem 0.4rem; }
+      .znbs-float-apply-icon { width: 1.5rem; height: 1.5rem; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <div class="container-fluid my-1">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index-full.html">
+          <div class="group-1 group">
+            <img class="logo-caption" src="images/logo-caption.png" alt="ZNBS">
+          </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarSupportedContent">
+          <ul class="navbar-nav mr-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index-full.html">Home</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link active dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">About Us</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="aboutus.html">About Us</a></li>
+                <li><a class="dropdown-item" href="management.html">Senior Management</a></li>
+                <li><a class="dropdown-item" href="boardteam.html">Board of Directors</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+            <li class="nav-item"><a class="nav-link" href="announcements.html">Announcements</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Banking & Mortgages</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="savingsaccounts.html">Types of Accounts <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="savingsaccounts.html">Savings Accounts</a></li>
+                    <li><a class="dropdown-item" href="investimentaccounts.html">Investment Accounts</a></li>
+                    <li><a class="dropdown-item" href="businessaccounts.html">Business Accounts</a></li>
+                  </ul>
+                </li>
+                <li><a class="dropdown-item" href="#">Digital Banking <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="mobilebanking.html">Mobile Banking</a></li>
+                    <li><a class="dropdown-item" href="internetbanking.html">Internet Banking</a></li>
+                    <li><a class="dropdown-item" href="agencybanking.html">Agency Banking</a></li>
+                  </ul>
+                </li>
+                <li><a class="dropdown-item" href="bankingloans.html">Banking Loans</a></li>
+                <li><a class="dropdown-item" href="mortgageloans.html">Mortgages <img src="images/dropdown-img.png" style="margin-left:20px;" height="12px" width="auto" alt=""></a>
+                  <ul class="dropdown-menu dropdown-submenu">
+                    <li><a class="dropdown-item" href="mortgageloans.html">Mortgage Loan</a></li>
+                    <li><a class="dropdown-item" href="mortgagerequirements.html">Mortgage Requirements</a></li>
+                    <li><a class="dropdown-item" href="diasporamortgage.html">Diaspora Mortgage</a></li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link" target="_blank" href="https://property.znbs.co.zm/">Properties & Estates</a></li>
+            <li class="nav-item"><a class="nav-link" href="downloads.html">Downloads</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="contactus.html" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Contact Us</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="branchlocator.html">Branch Contact</a></li>
+                <li><a class="dropdown-item" href="faq.html">Help & FAQs</a></li>
+                <li><a class="dropdown-item" href="policies.html">Trust & Compliance</a></li>
+                <li><a class="dropdown-item" href="contactus.html">Contact Us</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="znbs-login.html"><button type="button" class="btn-online-banking mx-3 text-center">Online Banking</button></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===== HERO BANNER ===== -->
+  <section class="board-hero">
+    <div class="container">
+      <h1>Our <span>Board</span> of Directors</h1>
+      <p>Team of diverse and talented leaders guiding ZNBS.</p>
+    </div>
+  </section>
+
+  <!-- ===== BOARD SECTION ===== -->
+  <section class="board-section">
+    <div class="container">
+
+      <!-- Board Chairperson -->
+      <div class="board-chairperson">
+        <div class="chair-image">
+          <img src="images/board_team/22.jpg" alt="Hon. Geoffrey Samukonga - Board Chairperson">
+        </div>
+        <div class="chair-info">
+          <h2>Hon. Geoffrey Samukonga</h2>
+          <div class="title">Board Chairperson</div>
+          <p class="bio">Hon. Geoffrey Samukonga is a distinguished leader with extensive experience in public service and corporate governance. He brings strategic vision and strong leadership to the ZNBS Board. With a background in law and public administration, he has served in various capacities in government and the private sector, driving institutional growth and regulatory compliance. His commitment to excellence and integrity has been instrumental in shaping the strategic direction of the Society.</p>
+        </div>
+      </div>
+
+      <!-- Board Members Grid -->
+      <div class="board-grid" id="boardGrid">
+        <!-- Cards will be injected here by JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BIO MODAL ===== -->
+  <div class="bio-modal" id="bioModal">
+    <div class="bio-modal-content">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalName">Name</h3>
+          <div class="role" id="modalRole">Role</div>
+        </div>
+        <button class="btn-close-modal" onclick="closeBio()">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBio">
+        Bio content here.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-orange-line"></div>
+    <div class="footer-content">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-4 col-md-12 footer-brand">
+            <img src="images/logo-caption.png" alt="ZNBS" style="max-height:46px;margin-bottom:8px;">
+            <p>Trusted mortgage and savings solutions for individuals, businesses, and communities across Zambia.</p>
+            <div class="footer-social">
+              <a href="#"><i class="fa fa-facebook"></i></a>
+              <a href="#"><i class="fa fa-instagram"></i></a>
+              <a href="#"><i class="fa fa-twitter"></i></a>
+              <a href="#"><i class="fa fa-youtube-play"></i></a>
+              <a href="#"><i class="fa fa-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>About Us</h5>
+            <ul class="footer-links">
+              <li><a href="aboutus.html">History</a></li>
+              <li><a href="management.html">Our Management Team</a></li>
+              <li><a href="policies.html">Trust &amp; Compliance</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Loans</h5>
+            <ul class="footer-links">
+              <li><a href="mortgageloans.html">Home Loan</a></li>
+              <li><a href="bankingloans.html">Personal Loan</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Useful Links</h5>
+            <ul class="footer-links">
+              <li><a href="downloads.html">Downloads</a></li>
+              <li><a href="branchlocator.html">Branch Contact</a></li>
+              <li><a href="faq.html">Help &amp; FAQs</a></li>
+              <li><a href="news.html">News</a></li>
+              <li><a href="announcements.html">Announcements</a></li>
+              <li><a href="complaint.html">Complaint</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-md-3 col-lg-2">
+            <h5>Rates &amp; Charges</h5>
+            <ul class="footer-links">
+              <li><a href="files/UPDATED_TARRIF_CHARGES_2025.pdf" target="_blank">Tariff guides</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-copyright">
+          &copy; 2026 Zambia National Building Society. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== FLOATING BUTTONS ===== -->
+  <div class="znbs-float-stack znbs-float-stack--left" role="navigation" aria-label="Help">
+    <a href="faq.html" class="znbs-float-apply" aria-label="Help and FAQs">
+      <span class="znbs-float-apply-icon" aria-hidden="true"><i class="fa fa-question-circle"></i></span>
+      <span class="znbs-float-apply-label">Help</span>
+    </a>
+  </div>
+
+  <div class="znbs-float-stack znbs-float-stack--right" role="navigation" aria-label="KYC update">
+    <a href="apply.html" class="znbs-float-apply" aria-label="KYC update">
+      <span class="znbs-float-apply-icon" aria-hidden="true"><i class="fa fa-pencil-square-o"></i></span>
+      <span class="znbs-float-apply-label">KYC Update</span>
+    </a>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+
+  <script>
+    // Board Members Data
+    const boardMembers = [
+      {
+        name: "Mr. Eugene Milambo Haazele",
+        role: "Non-Executive Director",
+        image: "images/board_team/33.jpg",
+        bio: "Mr. Eugene Milambo Haazele is a seasoned professional with expertise in finance, risk management, and corporate strategy. He brings valuable experience in banking and financial services, having served in various leadership roles across the financial sector. He is committed to ensuring robust governance and strategic oversight at ZNBS."
+      },
+      {
+        name: "Mrs. Martha Mukupa Nalubamba",
+        role: "Non-Executive Director",
+        image: "images/board_team/3.jpg",
+        bio: "Mrs. Martha Mukupa Nalubamba is a highly respected professional with extensive experience in corporate governance, strategic planning, and organizational development. She has served on multiple boards and brings a wealth of knowledge in regulatory compliance and institutional growth."
+      },
+      {
+        name: "Ms. Laura Sitali",
+        role: "Non-Executive Director",
+        image: "images/board_team/4.jpg",
+        bio: "Ms. Laura Sitali is an accomplished professional with expertise in legal affairs, regulatory compliance, and corporate governance. She serves on various boards and committees, providing valuable legal and strategic guidance. Her commitment to transparency and accountability drives positive outcomes for the Society."
+      },
+      {
+        name: "Ms. Grace Mutembo",
+        role: "Non-Executive Director",
+        image: "images/board_team/5.jpg",
+        bio: "Ms. Grace Mutembo is a seasoned professional with extensive experience in human resources, strategic management, and organizational transformation. She has a proven track record of driving change and fostering a culture of excellence in various organizations."
+      },
+      {
+        name: "Mr. Nakapoko Nalungwe",
+        role: "Non-Executive Director",
+        image: "images/board_team/6.png",
+        bio: "Mr. Nakapoko Nalungwe is a distinguished professional with expertise in finance, investment banking, and corporate strategy. He brings valuable experience from the financial sector and is passionate about driving sustainable growth and innovation at ZNBS."
+      },
+      {
+        name: "Mrs. Mildred Mutesa",
+        role: "Managing Director",
+        image: "images/board_of_directors/Mildred%20Mutesa%20-%20Managing%20Director.jpg",
+        bio: "Mrs. Mildred Mutesa is the Managing Director of Zambia National Building Society. She is a visionary leader with over 20 years of experience in banking and financial services, driving growth and innovation at ZNBS. She is a Fellow of the Association of Chartered Certified Accountants (ACCA) and a Fellow member of the Zambia Institute of Chartered Accounts (ZICA). She also holds a Master of Business Administration from Herriot Watt University and a Bachelor of Accountancy Degree from Copperbelt University."
+      }
+    ];
+
+    function renderBoard() {
+      const grid = document.getElementById('boardGrid');
+      grid.innerHTML = boardMembers.map((member, index) => `
+        <div class="board-card">
+          <div class="card-image">
+            <img src="${member.image}" alt="${member.name}">
+          </div>
+          <div class="card-body">
+            <h3>${member.name}</h3>
+            <div class="role">${member.role}</div>
+            <div class="bio-short">${member.bio.substring(0, 120)}...</div>
+          </div>
+          <div class="card-footer">
+            <button class="btn-bio" onclick="openBio(${index})">
+              Read More <i class="fa fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openBio(index) {
+      const member = boardMembers[index];
+      document.getElementById('modalName').textContent = member.name;
+      document.getElementById('modalRole').textContent = member.role;
+      document.getElementById('modalBio').textContent = member.bio;
+      document.getElementById('bioModal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBio() {
+      document.getElementById('bioModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on backdrop click
+    document.getElementById('bioModal').addEventListener('click', function(e) {
+      if (e.target === this) closeBio();
+    });
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeBio();
+    });
+
+    // Render on load
+    document.addEventListener('DOMContentLoaded', renderBoard);
+  </script>
+
+</body>
+</html>

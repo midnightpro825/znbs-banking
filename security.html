@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Security</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        .dash-nav {
+            background: #36454f;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .dash-nav .logo h1 { font-size: 1.3rem; color: #fff; }
+        .dash-nav .logo h1 span { color: #ff8303; }
+        .dash-nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .dash-nav .nav-right .user-info {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+        }
+        .dash-nav .nav-right .user-info strong { color: #fff; }
+        .btn-back {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn-back:hover { background: #ff8303; transform: translateY(-2px); color: #fff; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+        .security-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 1.5rem;
+        }
+        .security-card h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #36454f;
+            margin-bottom: 1.5rem;
+        }
+        .security-card h2 i { color: #ff8303; margin-right: 0.5rem; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #ff8303;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255,131,3,0.1);
+        }
+        .btn-primary {
+            padding: 0.8rem 2rem;
+            background: #ff8303;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-primary:hover { background: #e07000; transform: translateY(-2px); }
+        .btn-success {
+            padding: 0.8rem 2rem;
+            background: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-success:hover { background: #218838; transform: translateY(-2px); }
+        .btn-danger {
+            padding: 0.8rem 2rem;
+            background: #dc3545;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-danger:hover { background: #c82333; transform: translateY(-2px); }
+        .security-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .security-toggle:last-child { border-bottom: none; }
+        .security-toggle .toggle-label { font-weight: 600; color: #36454f; }
+        .security-toggle .toggle-desc { font-size: 0.8rem; color: #999; }
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 28px;
+            flex-shrink: 0;
+        }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #ccc;
+            transition: 0.4s;
+            border-radius: 28px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background: #fff;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+        .toggle-switch input:checked + .toggle-slider { background: #28a745; }
+        .toggle-switch input:checked + .toggle-slider:before { transform: translateX(22px); }
+        .footer {
+            background: #36454f !important;
+            color: #fff !important;
+            padding: 0;
+            margin-top: 2rem;
+        }
+        .footer-orange-line { height: 4px; background: linear-gradient(90deg, #ff8303, #ffb04d, #ff8303); width: 100%; }
+        .footer-content { padding: 20px 0 15px; }
+        .footer a { color: #ccc !important; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .footer a:hover { color: #ff8303 !important; }
+        .footer h5 {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.8rem;
+        }
+        .footer .footer-links { list-style: none; padding: 0; }
+        .footer .footer-links li { padding: 4px 0; }
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            max-width: 320px;
+            line-height: 1.6;
+            margin: 0.5rem 0 1rem;
+        }
+        .footer-social {
+            display: flex;
+            gap: 8px;
+        }
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+            color: #fff !important;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        .footer-social a:hover { background: #ff8303 !important; transform: translateY(-2px); }
+        .footer-divider { border-top: 1px solid rgba(255,255,255,0.06); margin: 0.8rem 0 0.6rem; }
+        .footer-copyright { color: rgba(255,255,255,0.35); font-size: 0.75rem; text-align: center; }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-width: 380px;
+            width: 100%;
+        }
+        .toast {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            animation: slideInRight 0.4s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            border-left: 4px solid #ff8303;
+        }
+        .toast.success { border-left-color: #28a745; }
+        .toast.error { border-left-color: #dc3545; }
+        .toast.warning { border-left-color: #ffc107; }
+        .toast.info { border-left-color: #17a2b8; }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .toast .toast-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+        .toast .toast-body { flex: 1; }
+        .toast .toast-body .toast-title { font-weight: 600; font-size: 0.9rem; color: #36454f; }
+        .toast .toast-body .toast-message { font-size: 0.82rem; color: #666; margin-top: 0.1rem; }
+        .toast .toast-close {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0 0.2rem;
+        }
+        .toast .toast-close:hover { color: #333; }
+        @media (max-width: 576px) {
+            .dash-nav { padding: 0.5rem 1rem; flex-direction: column; text-align: center; }
+            .dash-nav .nav-right { justify-content: center; }
+            .security-card { padding: 1.2rem; }
+            .security-toggle { flex-wrap: wrap; gap: 0.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="dash-nav">
+        <div class="logo"><h1>ZNBS<span>Bank</span></h1></div>
+        <div class="nav-right">
+            <span class="user-info">Welcome, <strong id="userName">User</strong></span>
+            <a href="/dashboard.html" class="btn-back"><i class="fa fa-arrow-left"></i> Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== SECURITY PAGE ===== -->
+    <div class="container">
+
+        <!-- Change Password -->
+        <div class="security-card">
+            <h2><i class="fa fa-key"></i> Change Password</h2>
+            <form id="changePasswordForm" onsubmit="changePassword(event)">
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="currentPassword" placeholder="Enter current password" required>
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="newPassword" placeholder="Enter new password (min 8 characters)" minlength="8" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm new password" required>
+                </div>
+                <button type="submit" class="btn-primary"><i class="fa fa-save"></i> Change Password</button>
+            </form>
+        </div>
+
+        <!-- Two-Factor Authentication -->
+        <div class="security-card">
+            <h2><i class="fa fa-shield"></i> Two-Factor Authentication (2FA)</h2>
+            <div class="security-toggle">
+                <div>
+                    <div class="toggle-label">Enable Two-Factor Authentication</div>
+                    <div class="toggle-desc">Add an extra layer of security to your account</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="twoFactorToggle" onchange="toggle2FA()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="security-toggle">
+                <div>
+                    <div class="toggle-label">SMS Verification</div>
+                    <div class="toggle-desc">Receive verification codes via SMS</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="smsVerification" checked onchange="toggleSMS()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="security-toggle">
+                <div>
+                    <div class="toggle-label">Email Verification</div>
+                    <div class="toggle-desc">Receive verification codes via Email</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="emailVerification" checked onchange="toggleEmail()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="security-toggle" style="border-bottom:none;">
+                <div>
+                    <div class="toggle-label">Authenticator App</div>
+                    <div class="toggle-desc">Use Google Authenticator or similar app</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="authenticatorApp" onchange="toggleAuthenticator()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Password Reset Request -->
+        <div class="security-card">
+            <h2><i class="fa fa-envelope"></i> Request Password Reset</h2>
+            <p style="color:#666;font-size:0.9rem;margin-bottom:1rem;">If you've forgotten your password, you can request a reset link sent to your email.</p>
+            <form id="resetPasswordForm" onsubmit="requestPasswordReset(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="resetEmail" placeholder="Enter your registered email" required>
+                </div>
+                <button type="submit" class="btn-success"><i class="fa fa-paper-plane"></i> Send Reset Link</button>
+            </form>
+        </div>
+
+        <!-- Session Management -->
+        <div class="security-card">
+            <h2><i class="fa fa-laptop"></i> Active Sessions</h2>
+            <div id="activeSessions">
+                <div class="security-toggle">
+                    <div>
+                        <div class="toggle-label">Chrome on Windows</div>
+                        <div class="toggle-desc">Current session - 127.0.0.1 • Active now</div>
+                    </div>
+                    <span style="color:#28a745;font-weight:600;">● Active</span>
+                </div>
+                <div class="security-toggle">
+                    <div>
+                        <div class="toggle-label">Mobile App</div>
+                        <div class="toggle-desc">Last active 2 hours ago</div>
+                    </div>
+                    <button class="btn-danger" style="padding:0.3rem 0.8rem;border:none;border-radius:6px;font-weight:600;font-size:0.7rem;cursor:pointer;" onclick="endSession()">End Session</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Logs -->
+        <div class="security-card">
+            <h2><i class="fa fa-history"></i> Recent Security Activity</h2>
+            <div id="securityLogs">
+                <div class="security-toggle" style="border-bottom:1px solid #f0f0f0;">
+                    <div>
+                        <div class="toggle-label" style="font-size:0.85rem;">✅ Login successful</div>
+                        <div class="toggle-desc">Chrome on Windows • 127.0.0.1 • 2 minutes ago</div>
+                    </div>
+                </div>
+                <div class="security-toggle" style="border-bottom:1px solid #f0f0f0;">
+                    <div>
+                        <div class="toggle-label" style="font-size:0.85rem;">🔐 Password changed</div>
+                        <div class="toggle-desc">2 days ago</div>
+                    </div>
+                </div>
+                <div class="security-toggle" style="border-bottom:none;">
+                    <div>
+                        <div class="toggle-label" style="font-size:0.85rem;">📱 2FA enabled</div>
+                        <div class="toggle-desc">5 days ago</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Deactivation -->
+        <div class="security-card" style="border:2px solid #dc3545;">
+            <h2 style="color:#dc3545;"><i class="fa fa-exclamation-triangle"></i> Account Deactivation</h2>
+            <p style="color:#666;font-size:0.9rem;margin-bottom:1rem;">Deactivating your account will temporarily disable access. You can reactivate later.</p>
+            <button class="btn-danger" onclick="deactivateAccount()"><i class="fa fa-ban"></i> Deactivate Account</button>
+        </div>
+
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-orange-line"></div>
+        <div class="footer-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 footer-brand">
+                        <img src="images/logo-caption.png" alt="ZNBS" style="max-height:46px;margin-bottom:8px;">
+                        <p>Trusted mortgage and savings solutions for individuals, businesses, and communities across Zambia.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fa fa-facebook"></i></a>
+                            <a href="#"><i class="fa fa-instagram"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                            <a href="#"><i class="fa fa-youtube-play"></i></a>
+                            <a href="#"><i class="fa fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>About Us</h5>
+                        <ul class="footer-links">
+                            <li><a href="/aboutus.html">History</a></li>
+                            <li><a href="/management.html">Our Management Team</a></li>
+                            <li><a href="/policies.html">Trust &amp; Compliance</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Loans</h5>
+                        <ul class="footer-links">
+                            <li><a href="/mortgageloans.html">Home Loan</a></li>
+                            <li><a href="/bankingloans.html">Personal Loan</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Useful Links</h5>
+                        <ul class="footer-links">
+                            <li><a href="/downloads.html">Downloads</a></li>
+                            <li><a href="/branchlocator.html">Branch Contact</a></li>
+                            <li><a href="/faq.html">Help &amp; FAQs</a></li>
+                            <li><a href="/news.html">News</a></li>
+                            <li><a href="/announcements.html">Announcements</a></li>
+                            <li><a href="/complaint.html">Complaint</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Rates &amp; Charges</h5>
+                        <ul class="footer-links">
+                            <li><a href="files/UPDATED_TARRIF_CHARGES_2025.pdf" target="_blank">Tariff guides</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-copyright">
+                    &copy; 2026 Zambia National Building Society. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.innerHTML = '<div class="toast-icon">' + (icons[type] || 'ℹ️') + '</div>' +
+                '<div class="toast-body">' +
+                    '<div class="toast-title">' + title + '</div>' +
+                    '<div class="toast-message">' + message + '</div>' +
+                '</div>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(100px)';
+                    toast.style.transition = '0.3s';
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        function changePassword(e) {
+            e.preventDefault();
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (!current || !newPass || !confirm) {
+                showToast('error', 'Error', 'Please fill in all fields');
+                return;
+            }
+
+            if (newPass !== confirm) {
+                showToast('error', 'Error', 'New passwords do not match');
+                return;
+            }
+
+            if (newPass.length < 8) {
+                showToast('error', 'Error', 'Password must be at least 8 characters');
+                return;
+            }
+
+            showToast('success', 'Password Changed', 'Your password has been changed successfully!');
+            document.getElementById('changePasswordForm').reset();
+        }
+
+        function toggle2FA() {
+            const checked = document.getElementById('twoFactorToggle').checked;
+            showToast('success', '2FA', checked ? 'Two-Factor Authentication enabled!' : 'Two-Factor Authentication disabled!');
+        }
+
+        function toggleSMS() {
+            const checked = document.getElementById('smsVerification').checked;
+            showToast('success', 'SMS Verification', checked ? 'SMS verification enabled!' : 'SMS verification disabled!');
+        }
+
+        function toggleEmail() {
+            const checked = document.getElementById('emailVerification').checked;
+            showToast('success', 'Email Verification', checked ? 'Email verification enabled!' : 'Email verification disabled!');
+        }
+
+        function toggleAuthenticator() {
+            const checked = document.getElementById('authenticatorApp').checked;
+            showToast('success', 'Authenticator', checked ? 'Authenticator app enabled!' : 'Authenticator app disabled!');
+        }
+
+        function requestPasswordReset(e) {
+            e.preventDefault();
+            const email = document.getElementById('resetEmail').value;
+            if (!email) {
+                showToast('error', 'Error', 'Please enter your email');
+                return;
+            }
+            showToast('success', 'Password Reset', 'A password reset link has been sent to ' + email);
+            document.getElementById('resetPasswordForm').reset();
+        }
+
+        function endSession() {
+            showToast('warning', 'Session Ended', 'The session has been ended successfully.');
+        }
+
+        function deactivateAccount() {
+            if (confirm('Are you sure you want to deactivate your account? This can be reversed.')) {
+                showToast('warning', 'Account Deactivated', 'Your account has been deactivated.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = JSON.parse(localStorage.getItem('znbs_user') || '{"full_name":"User"}');
+            document.getElementById('userName').textContent = user.full_name || 'User';
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,5 @@
+username,type,amount,description,date,balance_after
+username,type,amount,description,date,balance_after
+simmonassist,credit,10000,Deposit,2026-06-28T12:46:10.094Z,10100.00
+username,type,amount,description,date,balance_after
+simmonassist,debit,100,Withdrawal,2026-06-28T12:46:32.774Z,10000.00

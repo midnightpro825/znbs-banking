@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZNBS - Account Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+        .dash-nav {
+            background: #36454f;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .dash-nav .logo h1 {
+            font-size: 1.3rem;
+            color: #fff;
+        }
+        .dash-nav .logo h1 span { color: #ff8303; }
+        .dash-nav .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .dash-nav .nav-right .user-info {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.85rem;
+        }
+        .dash-nav .nav-right .user-info strong { color: #fff; }
+        .btn-back {
+            background: rgba(255,255,255,0.12);
+            color: #fff;
+            border: none;
+            padding: 0.4rem 1.2rem;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .btn-back:hover { background: #ff8303; transform: translateY(-2px); color: #fff; }
+        .account-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+        .account-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid #f0f0f0;
+            margin-bottom: 1.5rem;
+        }
+        .account-card h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #36454f;
+            margin-bottom: 1.5rem;
+        }
+        .account-card h2 i { color: #ff8303; margin-right: 0.5rem; }
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .info-row:last-child { border-bottom: none; }
+        .info-row .label { color: #999; font-size: 0.85rem; }
+        .info-row .value { font-weight: 600; color: #36454f; }
+        .status-badge {
+            padding: 0.2rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status-badge.active { background: #d4edda; color: #155724; }
+        .status-badge.verified { background: #d4edda; color: #155724; }
+        .status-badge.pending { background: #fff3cd; color: #856404; }
+        .btn-action {
+            padding: 0.6rem 1.5rem;
+            background: #ff8303;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-right: 0.5rem;
+        }
+        .btn-action:hover { background: #e07000; transform: translateY(-2px); }
+        .btn-action-outline {
+            padding: 0.6rem 1.5rem;
+            background: transparent;
+            color: #ff8303;
+            border: 2px solid #ff8303;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-action-outline:hover { background: #ff8303; color: #fff; }
+        .footer {
+            background: #36454f !important;
+            color: #fff !important;
+            padding: 0;
+            margin-top: 2rem;
+        }
+        .footer-orange-line { height: 4px; background: linear-gradient(90deg, #ff8303, #ffb04d, #ff8303); width: 100%; }
+        .footer-content { padding: 20px 0 15px; }
+        .footer a { color: #ccc !important; text-decoration: none; transition: 0.3s; font-size: 0.9rem; }
+        .footer a:hover { color: #ff8303 !important; }
+        .footer h5 {
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 0.8rem;
+        }
+        .footer .footer-links { list-style: none; padding: 0; }
+        .footer .footer-links li { padding: 4px 0; }
+        .footer-brand p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.9rem;
+            max-width: 320px;
+            line-height: 1.6;
+            margin: 0.5rem 0 1rem;
+        }
+        .footer-social {
+            display: flex;
+            gap: 8px;
+        }
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+            color: #fff !important;
+            transition: 0.3s;
+            font-size: 14px;
+        }
+        .footer-social a:hover { background: #ff8303 !important; transform: translateY(-2px); }
+        .footer-divider { border-top: 1px solid rgba(255,255,255,0.06); margin: 0.8rem 0 0.6rem; }
+        .footer-copyright { color: rgba(255,255,255,0.35); font-size: 0.75rem; text-align: center; }
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            max-width: 380px;
+            width: 100%;
+        }
+        .toast {
+            background: #fff;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            animation: slideInRight 0.4s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            border-left: 4px solid #ff8303;
+        }
+        .toast.success { border-left-color: #28a745; }
+        .toast.error { border-left-color: #dc3545; }
+        .toast.warning { border-left-color: #ffc107; }
+        .toast.info { border-left-color: #17a2b8; }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .toast .toast-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.1rem; }
+        .toast .toast-body { flex: 1; }
+        .toast .toast-body .toast-title { font-weight: 600; font-size: 0.9rem; color: #36454f; }
+        .toast .toast-body .toast-message { font-size: 0.82rem; color: #666; margin-top: 0.1rem; }
+        .toast .toast-close {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0 0.2rem;
+        }
+        .toast .toast-close:hover { color: #333; }
+        @media (max-width: 576px) {
+            .account-container { padding: 0 0.8rem; }
+            .account-card { padding: 1.2rem; }
+            .dash-nav { padding: 0.5rem 1rem; flex-direction: column; text-align: center; }
+            .dash-nav .nav-right { justify-content: center; }
+            .info-row { flex-direction: column; gap: 0.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="dash-nav">
+        <div class="logo"><h1>ZNBS<span>Bank</span></h1></div>
+        <div class="nav-right">
+            <span class="user-info">Welcome, <strong>John Doe</strong></span>
+            <a href="/dashboard.html" class="btn-back"><i class="fa fa-arrow-left"></i> Dashboard</a>
+        </div>
+    </nav>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ===== ACCOUNT MANAGEMENT ===== -->
+    <div class="account-container">
+        <!-- Personal Information -->
+        <div class="account-card">
+            <h2><i class="fa fa-user"></i> Personal Information</h2>
+            <div class="info-row">
+                <span class="label">Full Name</span>
+                <span class="value">John Doe</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Email Address</span>
+                <span class="value">john@example.com</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Phone Number</span>
+                <span class="value">+260 97 1234567</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Date of Birth</span>
+                <span class="value">1985-05-15</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Nationality</span>
+                <span class="value">Zambian</span>
+            </div>
+            <div class="info-row" style="border-bottom:none;padding-top:1.2rem;">
+                <button class="btn-action" onclick="showToast('info','Edit Profile','Edit profile form opened!')"><i class="fa fa-edit"></i> Edit Profile</button>
+                <button class="btn-action-outline" onclick="showToast('info','Profile','Profile updated!')"><i class="fa fa-save"></i> Update</button>
+            </div>
+        </div>
+
+        <!-- Account Details -->
+        <div class="account-card">
+            <h2><i class="fa fa-bank"></i> Account Details</h2>
+            <div class="info-row">
+                <span class="label">Account Number</span>
+                <span class="value" style="font-family:monospace;">ZNBS-123456</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Account Type</span>
+                <span class="value">Savings Account</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Current Balance</span>
+                <span class="value" style="color:#ff8303;font-size:1.2rem;">K 1,250.00</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Account Status</span>
+                <span class="value"><span class="status-badge active">Active</span></span>
+            </div>
+            <div class="info-row">
+                <span class="label">KYC Status</span>
+                <span class="value"><span class="status-badge verified">Verified</span></span>
+            </div>
+            <div class="info-row" style="border-bottom:none;padding-top:1.2rem;">
+                <button class="btn-action" onclick="showToast('info','Statement','Opening statement...')"><i class="fa fa-file-invoice"></i> View Statement</button>
+                <button class="btn-action-outline" onclick="showToast('info','Account','Account details refreshed!')"><i class="fa fa-refresh"></i> Refresh</button>
+            </div>
+        </div>
+
+        <!-- Account Actions -->
+        <div class="account-card">
+            <h2><i class="fa fa-cogs"></i> Account Actions</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.8rem;">
+                <button class="btn-action" onclick="showToast('info','Card','Card management opened!')" style="width:100%;"><i class="fa fa-credit-card"></i> Manage Cards</button>
+                <button class="btn-action" onclick="showToast('info','Statement','Downloading statement...')" style="width:100%;"><i class="fa fa-download"></i> Download Statement</button>
+                <button class="btn-action" onclick="showToast('warning','Security','Security settings opened!')" style="width:100%;background:#6f42c1;"><i class="fa fa-shield"></i> Security</button>
+                <button class="btn-action-outline" onclick="showToast('info','Notifications','Notification settings opened!')" style="width:100%;"><i class="fa fa-bell"></i> Notifications</button>
+                <button class="btn-action-outline" onclick="showToast('info','Loans','Loan management opened!')" style="width:100%;"><i class="fa fa-home"></i> Loans</button>
+                <button class="btn-action-outline" onclick="showToast('info','Transactions','Transaction history opened!')" style="width:100%;"><i class="fa fa-list"></i> Transactions</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-orange-line"></div>
+        <div class="footer-content">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 footer-brand">
+                        <img src="images/logo-caption.png" alt="ZNBS" style="max-height:46px;margin-bottom:8px;">
+                        <p>Trusted mortgage and savings solutions for individuals, businesses, and communities across Zambia.</p>
+                        <div class="footer-social">
+                            <a href="#"><i class="fa fa-facebook"></i></a>
+                            <a href="#"><i class="fa fa-instagram"></i></a>
+                            <a href="#"><i class="fa fa-twitter"></i></a>
+                            <a href="#"><i class="fa fa-youtube-play"></i></a>
+                            <a href="#"><i class="fa fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>About Us</h5>
+                        <ul class="footer-links">
+                            <li><a href="/aboutus.html">History</a></li>
+                            <li><a href="/management.html">Our Management Team</a></li>
+                            <li><a href="/policies.html">Trust &amp; Compliance</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Loans</h5>
+                        <ul class="footer-links">
+                            <li><a href="/mortgageloans.html">Home Loan</a></li>
+                            <li><a href="/bankingloans.html">Personal Loan</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Useful Links</h5>
+                        <ul class="footer-links">
+                            <li><a href="/downloads.html">Downloads</a></li>
+                            <li><a href="/branchlocator.html">Branch Contact</a></li>
+                            <li><a href="/faq.html">Help &amp; FAQs</a></li>
+                            <li><a href="/news.html">News</a></li>
+                            <li><a href="/announcements.html">Announcements</a></li>
+                            <li><a href="/complaint.html">Complaint</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <h5>Rates &amp; Charges</h5>
+                        <ul class="footer-links">
+                            <li><a href="files/UPDATED_TARRIF_CHARGES_2025.pdf" target="_blank">Tariff guides</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-divider"></div>
+                <div class="footer-copyright">
+                    &copy; 2026 Zambia National Building Society. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showToast(type, title, message) {
+            const container = document.getElementById('toastContainer');
+            const icons = { success: '✅', error: '❌', warning: '⚠️', info: 'ℹ️' };
+            
+            const toast = document.createElement('div');
+            toast.className = 'toast ' + type;
+            toast.innerHTML = '<div class="toast-icon">' + (icons[type] || 'ℹ️') + '</div>' +
+                '<div class="toast-body">' +
+                    '<div class="toast-title">' + title + '</div>' +
+                    '<div class="toast-message">' + message + '</div>' +
+                '</div>' +
+                '<button class="toast-close" onclick="this.parentElement.remove()">&times;</button>';
+            
+            container.appendChild(toast);
+            setTimeout(function() {
+                if (toast.parentElement) {
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(100px)';
+                    toast.style.transition = '0.3s';
+                    setTimeout(function() { toast.remove(); }, 300);
+                }
+            }, 4000);
+        }
+    </script>
+
+</body>
+</html>
